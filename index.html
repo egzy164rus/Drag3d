@@ -205,19 +205,106 @@
   }
 
   /* ===== мета-экраны: загрузка, меню, карьера, магазин, гараж, диалоги ===== */
-  #scLoad{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;
-    background:radial-gradient(120% 100% at 50% 0%, #0d1826 0%, #05080e 60%, #02040a 100%);}
+  /* ===== загрузочный экран ===== */
+  #scLoad{position:fixed;left:var(--appL,0px);top:var(--appT,0px);width:var(--appW,100vw);height:var(--appH,100vh);
+    z-index:40;overflow:hidden;display:flex;flex-direction:column;
+    padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px))
+            calc(env(safe-area-inset-bottom,0px) + 14px) max(16px,env(safe-area-inset-left,0px));
+    background:radial-gradient(150% 130% at 18% 0%,#0e2036 0%,#070d18 46%,#02040a 100%);
+    transition:opacity .5s ease, transform .6s ease, filter .5s ease;}
   #scLoad.hide{display:none;}
-  .loadBox{width:min(80vw,520px);text-align:center;}
-  .loadLogo{font-size:clamp(30px,7vw,54px);font-weight:900;letter-spacing:-.02em;color:#eaf4ff;}
-  .loadLogo span{background:linear-gradient(90deg,#2bd1ff,#5cff9d);-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .loadSub{font-size:9px;letter-spacing:.26em;color:#6d84a3;font-weight:800;margin-top:5px;}
-  .loadBar{height:6px;border-radius:99px;background:rgba(120,170,255,.12);margin:20px 0 8px;overflow:hidden;}
-  .loadBar i{display:block;height:100%;width:0;border-radius:99px;
-    background:linear-gradient(90deg,#2bd1ff,#5cff9d);box-shadow:0 0 14px rgba(60,220,255,.6);}
-  .loadRow{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.16em;color:#7d90ad;font-weight:800;}
-  .loadRow b{color:#cfe6ff;}
-  .loadTip{margin-top:16px;font-size:11px;line-height:1.6;color:#8ea3c2;min-height:36px;}
+  #scLoad.ready{opacity:0;transform:scale(1.035);filter:blur(5px);pointer-events:none;}
+  .ldGrid{position:absolute;left:-30%;right:-30%;bottom:-4%;height:62%;
+    background-image:linear-gradient(rgba(90,170,255,.11) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(90,170,255,.11) 1px,transparent 1px);
+    background-size:44px 44px;transform:perspective(520px) rotateX(62deg);transform-origin:50% 100%;
+    -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.55) 42%,transparent 80%);
+            mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.55) 42%,transparent 80%);opacity:.9;}
+  .ldGlowBg{position:absolute;inset:0;background:
+    radial-gradient(58% 74% at 76% 52%,rgba(43,209,255,.17) 0%,rgba(43,209,255,0) 62%),
+    radial-gradient(46% 60% at 10% 88%,rgba(92,255,157,.10) 0%,rgba(92,255,157,0) 66%);}
+  .ldVig{position:absolute;inset:0;background:radial-gradient(120% 124% at 50% 42%,rgba(0,0,0,0) 36%,rgba(0,0,0,.64) 100%);}
+  .ldNoise{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.055) .5px,transparent .6px);
+    background-size:3px 3px;}
+
+  .ldTop{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;}
+  .ldMark{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,rgba(43,209,255,.22),rgba(92,255,157,.08));
+    border:1px solid rgba(120,200,255,.34);
+    box-shadow:0 0 18px rgba(43,209,255,.22),inset 0 1px 0 rgba(255,255,255,.18);}
+  .ldMark svg{overflow:visible;filter:drop-shadow(0 0 5px rgba(43,209,255,.6));}
+  .ldBuild{font-size:8px;letter-spacing:.22em;font-weight:800;color:#7188a8;padding:4px 9px;border-radius:99px;
+    border:1px solid rgba(120,170,255,.16);background:rgba(9,14,23,.55);white-space:nowrap;}
+
+  .ldMid{position:relative;z-index:2;flex:1 1 auto;min-height:0;display:flex;align-items:center;
+    gap:clamp(8px,3vw,34px);padding:4px 0 8px;}
+  .ldBrand{flex:0 0 auto;max-width:54%;}
+  .ldName{font-size:clamp(26px,9.4vh,58px);font-weight:900;letter-spacing:-.035em;line-height:.9;color:#f3f9ff;
+    text-shadow:0 0 30px rgba(43,209,255,.32),0 2px 0 rgba(0,0,0,.55);}
+  .ldName i{font-style:normal;background:linear-gradient(96deg,#2bd1ff,#5cff9d 78%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .ldTag{margin-top:9px;font-size:9px;letter-spacing:.3em;font-weight:800;color:#7f95b4;}
+  .ldFeat{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px;}
+  .ldFeat span{font-size:8px;letter-spacing:.14em;font-weight:800;color:#8fb2d4;padding:4px 8px;border-radius:99px;
+    border:1px solid rgba(120,170,255,.18);background:rgba(11,20,32,.6);white-space:nowrap;}
+
+  .ldArt{position:relative;flex:1 1 auto;min-width:0;height:100%;display:flex;align-items:center;
+    justify-content:flex-end;overflow:hidden;}
+  .ldArt svg{width:min(100%,620px);height:auto;max-height:100%;
+    filter:drop-shadow(0 20px 30px rgba(0,0,0,.62)) drop-shadow(0 0 24px rgba(43,209,255,.16));
+    animation:ldFloat 5.4s ease-in-out infinite;}
+  @keyframes ldFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .ldStreaks{position:absolute;inset:0;pointer-events:none;}
+  .ldStreaks i{position:absolute;height:1.5px;border-radius:3px;
+    background:linear-gradient(90deg,transparent,rgba(130,220,255,.8),transparent);
+    animation:ldStreak 2.8s linear infinite;opacity:0;}
+  .ldStreaks i:nth-child(1){top:22%;left:-4%;width:30%;animation-delay:.1s;}
+  .ldStreaks i:nth-child(2){top:38%;left:4%;width:22%;animation-delay:.9s;}
+  .ldStreaks i:nth-child(3){top:55%;left:-8%;width:36%;animation-delay:1.7s;}
+  .ldStreaks i:nth-child(4){top:70%;left:8%;width:18%;animation-delay:2.3s;}
+  .ldStreaks i:nth-child(5){top:84%;left:-2%;width:26%;animation-delay:1.2s;}
+  @keyframes ldStreak{0%{opacity:0;transform:translateX(-30%) scaleX(.45)}
+    22%{opacity:.95}100%{opacity:0;transform:translateX(120%) scaleX(1.35)}}
+
+  .ldFoot{position:relative;z-index:2;flex:0 0 auto;display:flex;flex-direction:column;gap:7px;}
+  .ldLine{position:relative;height:5px;border-radius:99px;background:rgba(120,170,255,.13);overflow:hidden;
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.7);}
+  .ldLine i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;overflow:hidden;
+    background:linear-gradient(90deg,#2bd1ff,#5cff9d);box-shadow:0 0 16px rgba(60,220,255,.75);
+    transition:width .2s linear;}
+  .ldLine i::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
+    animation:ldShine 1.9s ease-in-out infinite;}
+  @keyframes ldShine{0%{transform:translateX(-110%)}58%,100%{transform:translateX(110%)}}
+  .ldSegs{position:absolute;inset:0;pointer-events:none;text-decoration:none;
+    background-image:repeating-linear-gradient(90deg,transparent 0 7px,rgba(3,5,10,.96) 7px 9px);}
+  .ldStat{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+  .ldStepWrap{display:flex;align-items:center;gap:7px;min-width:0;}
+  .ldDot{width:6px;height:6px;border-radius:50%;background:#5cff9d;box-shadow:0 0 10px #5cff9d;
+    animation:ldPulse 1.15s ease-in-out infinite;flex:0 0 auto;}
+  @keyframes ldPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
+  #loadStep{font-size:9px;letter-spacing:.2em;font-weight:800;color:#a9bed8;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  #loadPct{font-size:clamp(15px,3.8vh,23px);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+    background:linear-gradient(96deg,#d3f5ff,#5cff9d);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .ldTip{font-size:10px;line-height:1.5;color:#7d92b0;min-height:15px;transition:opacity .26s;}
+  .ldTip.out{opacity:0;}
+  .ldTip::before{content:"СОВЕТ";font-size:8px;letter-spacing:.2em;font-weight:900;color:#2bd1ff;margin-right:8px;}
+
+  @media (max-aspect-ratio:1/1){
+    .ldMid{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;}
+    .ldBrand{max-width:100%;}
+    .ldArt{width:100%;height:auto;flex:0 0 auto;justify-content:center;}
+    .ldArt svg{width:min(100%,430px);max-height:34vh;}
+    .ldStreaks{display:none;}
+  }
+  @media (max-height:382px){
+    .ldFeat{display:none;}
+    .ldName{font-size:clamp(24px,8.8vh,40px);}
+    .ldTag{margin-top:6px;font-size:8px;letter-spacing:.26em;}
+    .ldMid{padding:0 0 6px;}
+    .ldFoot{gap:5px;}
+  }
 
   .profile{display:flex;gap:7px;margin-top:10px;}
   .profile>div{flex:1;background:linear-gradient(180deg,rgba(26,37,58,.9),rgba(11,17,28,.94));
@@ -398,7 +485,7 @@
 <div id="game">
   <canvas id="cv"></canvas>
 
-                                                                      <div id="hud">
+                                                                                    <div id="hud">
     <div class="topbar">
       <div>
         <div id="track"><div id="trackFill"></div><div id="trackRival"></div></div>
@@ -482,12 +569,133 @@
   </div>
 
   <div id="scLoad">
-    <div class="loadBox">
-      <div class="loadLogo">DRAG <span>3D</span></div>
-      <div class="loadSub">1/4 МИЛИ · РЕАЛЬНЫЙ WEBGL</div>
-      <div class="loadBar"><i id="loadFill"></i></div>
-      <div class="loadRow"><b id="loadPct">0%</b><span id="loadStep">инициализация…</span></div>
-      <div class="loadTip" id="loadTip">…</div>
+    <div class="ldGrid"></div>
+    <div class="ldGlowBg"></div>
+    <div class="ldVig"></div>
+    <div class="ldNoise"></div>
+
+    <div class="ldTop">
+      <div class="ldMark">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <defs><linearGradient id="ldMarkG" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#2bd1ff"/><stop offset="1" stop-color="#5cff9d"/></linearGradient></defs>
+          <g stroke="url(#ldMarkG)"><path d="M3 4l7 8-7 8"/><path d="M12 4l7 8-7 8"/></g>
+        </svg>
+      </div>
+      <div class="ldBuild">BUILD 5 · WEBGL 2</div>
+    </div>
+
+    <div class="ldMid">
+      <div class="ldBrand">
+        <div class="ldName">DRAG<i>3D</i></div>
+        <div class="ldTag">1/4 МИЛИ · ДРАГ-РЕЙСИНГ</div>
+        <div class="ldFeat"><span>PBR-ГРАФИКА</span><span>10 МАШИН</span><span>60 FPS</span></div>
+      </div>
+
+      <div class="ldArt">
+        <div class="ldStreaks"><i></i><i></i><i></i><i></i><i></i></div>
+        <svg viewBox="0 0 720 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="ldBody" x1=".15" y1="0" x2=".55" y2="1">
+              <stop offset="0" stop-color="#22374f"/><stop offset=".24" stop-color="#101f2f"/>
+              <stop offset=".6" stop-color="#070e17"/><stop offset="1" stop-color="#03060a"/>
+            </linearGradient>
+            <linearGradient id="ldEdge" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#2bd1ff" stop-opacity=".10"/>
+              <stop offset=".34" stop-color="#9df0ff" stop-opacity=".95"/>
+              <stop offset=".72" stop-color="#6ff0c0" stop-opacity=".85"/>
+              <stop offset="1" stop-color="#5cff9d" stop-opacity=".55"/>
+            </linearGradient>
+            <linearGradient id="ldGlass" x1=".15" y1="0" x2=".75" y2="1">
+              <stop offset="0" stop-color="#a9f1ff" stop-opacity=".34"/>
+              <stop offset=".55" stop-color="#2a6b88" stop-opacity=".30"/>
+              <stop offset="1" stop-color="#07111c" stop-opacity=".92"/>
+            </linearGradient>
+            <linearGradient id="ldBeam" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0" stop-color="#bff2ff" stop-opacity=".38"/><stop offset="1" stop-color="#bff2ff" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="ldLamp"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#8fe8ff"/><stop offset="1" stop-color="#3ec8ff" stop-opacity="0"/></radialGradient>
+            <radialGradient id="ldFloor"><stop offset="0" stop-color="#2bd1ff" stop-opacity=".30"/><stop offset="1" stop-color="#2bd1ff" stop-opacity="0"/></radialGradient>
+            <linearGradient id="ldTire" x1="0" y1="0" x2=".3" y2="1">
+              <stop offset="0" stop-color="#151d28"/><stop offset=".5" stop-color="#080c13"/><stop offset="1" stop-color="#03050a"/>
+            </linearGradient>
+            <linearGradient id="ldTopLight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#7fdcff" stop-opacity=".26"/>
+              <stop offset=".35" stop-color="#7fdcff" stop-opacity=".05"/>
+              <stop offset="1" stop-color="#7fdcff" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="ldSoft" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+            <filter id="ldSoft2" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+          </defs>
+
+          <!-- асфальт: отражение и тень -->
+          <ellipse cx="366" cy="248" rx="300" ry="15" fill="url(#ldFloor)" opacity=".85"/>
+          <ellipse cx="366" cy="243" rx="252" ry="6" fill="#000" opacity=".6" filter="url(#ldSoft2)"/>
+
+          <!-- кузов -->
+          <path d="M100 202 L100 168 C100 156 108 149 120 145
+                   L178 137 C238 129 296 121 326 116
+                   L358 80 C372 76 388 74 404 74 L452 74
+                   C468 76 478 84 488 96 L512 115
+                   L566 121 C594 125 610 133 616 148 L618 202 Z"
+                fill="url(#ldBody)"/>
+
+          <!-- окна -->
+          <path d="M338 113 L366 84 L452 82 L484 112 Z" fill="url(#ldGlass)"/>
+          <path d="M418 83 L418 112" stroke="rgba(160,230,255,.30)" stroke-width="1.6"/>
+
+          <path d="M326 116 L358 80 C372 76 388 74 404 74 L452 74 C468 76 478 84 488 96 L512 115 L566 121 C594 125 610 133 616 148 L618 200 L100 200 L100 168 C100 156 108 149 120 145 L178 137 C238 129 296 121 326 116 Z"
+                fill="url(#ldTopLight)" opacity=".5"/>
+          <!-- кромки и блики по кузову -->
+          <path d="M326 116 L358 80 C372 76 388 74 404 74 L452 74 C468 76 478 84 488 96 L512 115 L566 121 C594 125 610 133 616 148"
+                fill="none" stroke="url(#ldEdge)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M120 145 L178 137 C238 129 296 121 326 116" fill="none" stroke="rgba(175,238,255,.40)" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M104 168 C140 160 220 152 300 146 L470 138 C520 136 570 142 614 152"
+                fill="none" stroke="rgba(150,220,255,.18)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M336 202 L336 176 M470 202 L470 130" stroke="rgba(150,220,255,.10)" stroke-width="1.6"/>
+          <path d="M470 132 L508 128 L506 152 L472 154 Z" fill="#050a11" opacity=".9"/>
+
+          <!-- крылья: дуги над колёсами -->
+          <path d="M144 202 A62 62 0 0 1 268 202" fill="none" stroke="rgba(165,232,255,.42)" stroke-width="2.2"/>
+          <path d="M472 202 A62 62 0 0 1 596 202" fill="none" stroke="rgba(165,232,255,.42)" stroke-width="2.2"/>
+
+          <!-- колёса -->
+          <circle cx="206" cy="188" r="62" fill="#000" opacity=".30" filter="url(#ldSoft2)"/>
+          <circle cx="534" cy="188" r="62" fill="#000" opacity=".30" filter="url(#ldSoft2)"/>
+          <g>
+            <circle cx="206" cy="188" r="48" fill="#05080e" stroke="rgba(150,228,255,.52)" stroke-width="2.4"/>
+            <circle cx="206" cy="188" r="31" fill="#0c1726" stroke="rgba(190,245,255,.62)" stroke-width="1.5"/>
+            <g stroke="rgba(185,242,255,.70)" stroke-width="3.4" stroke-linecap="round">
+              <path d="M206 164v48M182 176l48 24M230 176l-48 24"/>
+            </g>
+            <circle cx="206" cy="188" r="7" fill="#c2f3ff" opacity=".95"/>
+          </g>
+          <g>
+            <circle cx="534" cy="188" r="48" fill="#05080e" stroke="rgba(150,228,255,.52)" stroke-width="2.4"/>
+            <circle cx="534" cy="188" r="31" fill="#0c1726" stroke="rgba(190,245,255,.62)" stroke-width="1.5"/>
+            <g stroke="rgba(185,242,255,.70)" stroke-width="3.4" stroke-linecap="round">
+              <path d="M534 164v48M510 176l48 24M558 176l-48 24"/>
+            </g>
+            <circle cx="534" cy="188" r="7" fill="#c2f3ff" opacity=".95"/>
+          </g>
+
+          <!-- оптика -->
+          <ellipse cx="106" cy="154" rx="30" ry="16" fill="url(#ldLamp)" opacity=".55"/>
+          <path d="M101 147 L137 141 L135 155 L101 159 Z" fill="#f2ffff" opacity=".95"/>
+          <path d="M101 147 L137 141" stroke="#bff2ff" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="604" y="134" width="16" height="22" rx="5" fill="#ff3d4e" filter="url(#ldSoft)"/>
+          <rect x="606" y="188" width="14" height="6" rx="3" fill="#ff3d4e" opacity=".5" filter="url(#ldSoft)"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ldFoot">
+      <div class="ldLine"><i id="loadFill"></i><u class="ldSegs"></u></div>
+      <div class="ldStat">
+        <div class="ldStepWrap"><em class="ldDot"></em><span id="loadStep">инициализация…</span></div>
+        <b id="loadPct">0%</b>
+      </div>
+      <div class="ldTip" id="loadTip">…</div>
     </div>
   </div>
 
@@ -9411,7 +9619,19 @@ bootSeq();
 function bootSeq(){
   const fill = $('#loadFill'), pct = $('#loadPct'), stepN = $('#loadStep');
   const tip = $('#loadTip');
-  if(tip) tip.textContent = LOAD_TIPS[Math.floor(Math.random()*LOAD_TIPS.length)];
+  /* советы листаются с мягким кроссфейдом */
+  let tipIdx = Math.floor(Math.random()*LOAD_TIPS.length), tipTimer = 0;
+  if(tip){
+    tip.textContent = LOAD_TIPS[tipIdx];
+    tipTimer = setInterval(()=>{
+      tip.classList.add('out');
+      setTimeout(()=>{
+        tipIdx = (tipIdx + 1) % LOAD_TIPS.length;
+        tip.textContent = LOAD_TIPS[tipIdx];
+        tip.classList.remove('out');
+      }, 280);
+    }, 3200);
+  }
   let p = 0;
   const setP = v=>{ p = v; if(fill) fill.style.width = v.toFixed(1)+'%'; if(pct) pct.textContent = Math.round(v)+'%'; };
   const steps = [
@@ -9443,12 +9663,18 @@ function bootSeq(){
     })();
   }
   function finish(){
+    if(tipTimer) clearInterval(tipTimer);
     setTimeout(()=>{
-      const l = $('#scLoad'); if(l) l.classList.add('hide');
+      const l = $('#scLoad');
+      if(l){
+        if(pct) pct.textContent = '100%';
+        l.classList.add('ready');
+        setTimeout(()=>l.classList.add('hide'), 620);
+      }
       showScreen('#scMenu'); renderMenu(); enterShowroom(store.d.sel);
       window.__booted = true;
       prefetchModels();
-    }, 240);
+    }, 260);
   }
   next();
 }
