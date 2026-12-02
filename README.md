@@ -43,3 +43,10 @@ push.sh                 публикация на GitHub Pages одним зап
 python3 -m http.server 8080     # затем открыть http://localhost:8080
 ```
 Service worker работает только по http(s) — с `file://` игра тоже запускается, но без офлайна и установки.
+
+## Звук и лицензии
+
+Звук двигателя построен на реальных записях выхлопа из набора
+[«racing car engine sound loops»](https://opengameart.org/content/racing-car-engine-sound-loops)
+by domasx2 — лицензия **CC0** (public domain), нарезано в бесшовные петли и вшито в `index.html` (base64).
+Остальные звуки (шины, ветер, турбина, переключения, бипы) синтезируются в WebAudio.
