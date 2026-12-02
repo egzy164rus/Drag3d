@@ -198,13 +198,135 @@
     #btnNo2{width:50px;height:50px;bottom:calc(env(safe-area-inset-bottom,0px) + 104px);}
     .card{padding:8px;} .carName{font-size:12px;}
   }
+
+  /* ===== мета-экраны: загрузка, меню, карьера, магазин, гараж, диалоги ===== */
+  #scLoad{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(120% 100% at 50% 0%, #0d1826 0%, #05080e 60%, #02040a 100%);}
+  #scLoad.hide{display:none;}
+  .loadBox{width:min(80vw,520px);text-align:center;}
+  .loadLogo{font-size:clamp(30px,7vw,54px);font-weight:900;letter-spacing:-.02em;color:#eaf4ff;}
+  .loadLogo span{background:linear-gradient(90deg,#2bd1ff,#5cff9d);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .loadSub{font-size:9px;letter-spacing:.26em;color:#6d84a3;font-weight:800;margin-top:5px;}
+  .loadBar{height:6px;border-radius:99px;background:rgba(120,170,255,.12);margin:20px 0 8px;overflow:hidden;}
+  .loadBar i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#2bd1ff,#5cff9d);box-shadow:0 0 14px rgba(60,220,255,.6);}
+  .loadRow{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.16em;color:#7d90ad;font-weight:800;}
+  .loadRow b{color:#cfe6ff;}
+  .loadTip{margin-top:16px;font-size:11px;line-height:1.6;color:#8ea3c2;min-height:36px;}
+
+  .profile{display:flex;gap:7px;margin-top:10px;}
+  .profile>div{flex:1;background:linear-gradient(180deg,rgba(26,37,58,.9),rgba(11,17,28,.94));
+    border:1px solid rgba(120,160,210,.16);border-radius:12px;padding:6px 9px;}
+  .profile .lbl{font-size:7.5px;letter-spacing:.18em;color:#6d84a3;font-weight:800;}
+  .profile .cash{font-size:15px;font-weight:900;color:#eaf7ff;line-height:1.25;}
+  .profile .cash span{font-size:9px;color:#7d90ad;margin-left:2px;}
+  .menuBtns{margin-top:9px;display:flex;flex-direction:column;gap:7px;}
+  .bigbtn{border-radius:15px;padding:11px 15px;cursor:pointer;transition:transform .06s;
+    background:linear-gradient(180deg,#123a2a,#0a2018);border:1px solid rgba(92,255,157,.4);
+    display:flex;flex-direction:column;gap:2px;}
+  .bigbtn:active{transform:scale(.985);}
+  .bigbtn b{font-size:17px;font-weight:900;letter-spacing:.05em;color:#d9ffe9;}
+  .bigbtn span{font-size:8.5px;letter-spacing:.14em;color:#6fbf92;font-weight:800;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .bigbtn.small{flex:1;background:linear-gradient(180deg,#151f2e,#0a121c);border-color:rgba(120,170,255,.26);}
+  .bigbtn.small b{font-size:13px;color:#dcecff;}
+  .bigbtn.small span{color:#6d84a3;}
+  .two{display:flex;gap:7px;}
+  .chips{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap;}
+
+  .topnav{display:flex;align-items:center;gap:9px;margin-bottom:7px;flex:0 0 auto;}
+  .topnav .back{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+    background:rgba(30,44,66,.9);border:1px solid rgba(120,170,255,.25);font-size:19px;color:#cfe6ff;
+    font-weight:900;line-height:1;}
+  .navTitle{flex:1;font-size:12px;letter-spacing:.2em;font-weight:900;color:#dcecff;}
+  .navCash{font-size:11px;font-weight:900;color:#ffd166;}
+
+  .chapHead{display:flex;justify-content:space-between;align-items:baseline;margin:9px 0 0;
+    font-size:11px;font-weight:900;letter-spacing:.12em;color:#bfe9ff;}
+  .chapHead b{color:#5cff9d;font-size:10px;}
+  .chapSub{font-size:8.5px;color:#6d84a3;letter-spacing:.08em;margin-bottom:5px;}
+  .raceRow{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:11px;margin-bottom:4px;
+    background:linear-gradient(180deg,rgba(22,32,50,.92),rgba(10,16,26,.94));border:1px solid rgba(120,160,210,.14);}
+  .raceRow.sel{border-color:rgba(92,255,157,.55);box-shadow:inset 0 0 0 1px rgba(92,255,157,.18);}
+  .raceRow.lock{opacity:.45;}
+  .raceRow.boss{background:linear-gradient(180deg,rgba(52,26,30,.95),rgba(16,10,14,.95));}
+  .rrIcon{width:18px;text-align:center;font-size:12px;color:#5cff9d;}
+  .rrBody{flex:1;min-width:0;}
+  .rrName{font-size:11.5px;font-weight:900;color:#eaf4ff;letter-spacing:.04em;}
+  .rrRival{font-size:8.5px;color:#7f95b3;letter-spacing:.05em;margin-top:1px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .rrRew{font-size:10.5px;font-weight:900;color:#ffd166;}
+  #raceDetail{background:linear-gradient(180deg,rgba(18,26,40,.96),rgba(9,14,22,.97));
+    border:1px solid rgba(120,160,210,.18);border-radius:12px;padding:7px 10px;margin-bottom:7px;flex:0 0 auto;}
+  .dlTitle{font-size:10.5px;font-weight:900;letter-spacing:.1em;color:#bfe9ff;}
+  .dlText{font-size:9px;line-height:1.45;color:#8ea3c2;margin-top:2px;}
+  .dlMeta{display:flex;gap:9px;font-size:8.5px;color:#7f95b3;margin-top:4px;letter-spacing:.05em;flex-wrap:wrap;}
+  .dlMeta .grn{color:#5cff9d;font-weight:900;}
+
+  .brandrow{display:flex;gap:5px;overflow-x:auto;padding:1px 0 7px;scrollbar-width:none;flex:0 0 auto;}
+  .brandrow::-webkit-scrollbar{display:none;}
+  .brandChip{flex:0 0 auto;display:flex;align-items:center;gap:4px;padding:4px 8px;border-radius:99px;
+    font-size:8.5px;font-weight:900;letter-spacing:.08em;color:#9db4d2;background:rgba(24,34,52,.9);
+    border:1px solid rgba(120,160,210,.18);white-space:nowrap;}
+  .brandChip i{width:6px;height:6px;border-radius:50%;display:block;}
+  .brandChip.on{color:#04121a;background:linear-gradient(180deg,#5ce0ff,#2bb0e0);border-color:transparent;}
+
+  .carList{display:flex;flex-direction:column;gap:5px;}
+  .carCard{padding:7px 9px;border-radius:12px;background:linear-gradient(180deg,rgba(22,32,50,.94),rgba(9,14,22,.96));
+    border:1px solid rgba(120,160,210,.14);}
+  .carCard.sel{border-color:rgba(92,255,157,.6);box-shadow:0 0 16px rgba(60,255,150,.12);}
+  .carCard.lck{opacity:.55;}
+  .ccTop{display:flex;align-items:center;gap:7px;}
+  .ccSw{width:28px;height:20px;border-radius:5px;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);}
+  .ccName{flex:1;min-width:0;font-size:10.5px;color:#c9d9ee;letter-spacing:.03em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .ccName b{color:#fff;font-weight:900;}
+  .ccSub{font-size:8px;color:#7288a6;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .ccPrice{font-size:10.5px;font-weight:900;color:#ffd166;white-space:nowrap;}
+  .ccBadge{font-size:8px;font-weight:900;letter-spacing:.06em;color:#5cff9d;white-space:nowrap;}
+  .ccBadge.lock{color:#8194b0;}
+  .ccBars{display:flex;gap:7px;margin-top:5px;}
+  .ccBar{flex:1;display:flex;align-items:center;gap:4px;font-size:7px;letter-spacing:.08em;color:#6d84a3;font-weight:800;}
+  .ccBar i{flex:1;height:3.5px;border-radius:99px;background:rgba(120,170,255,.14);overflow:hidden;}
+  .ccBar em{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2bd1ff,#5cff9d);}
+  .ccBar em.o{background:linear-gradient(90deg,#ffb027,#ff6b3d);}
+  .ccTag{font-size:7.5px;color:#5f748f;margin-top:4px;letter-spacing:.08em;}
+
+  .cardHead{font-size:8.5px;letter-spacing:.18em;color:#7d90ad;font-weight:800;margin-bottom:5px;}
+  .upgRow{display:flex;align-items:center;gap:8px;padding:7px;border-radius:10px;margin-top:5px;
+    background:rgba(16,24,38,.92);border:1px solid rgba(120,160,210,.14);}
+  .upgRow.max{opacity:.6;}
+  .upgIcon{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+    background:rgba(43,209,255,.12);color:#7fe0ff;font-size:13px;}
+  .upgBody{flex:1;}
+  .upgName{font-size:9.5px;font-weight:900;letter-spacing:.08em;color:#dcecff;}
+  .upgName span{color:#5cff9d;}
+  .pips{display:flex;gap:3px;margin-top:3px;}
+  .pips i{width:15px;height:3.5px;border-radius:99px;background:rgba(120,170,255,.18);}
+  .pips i.on{background:linear-gradient(90deg,#2bd1ff,#5cff9d);box-shadow:0 0 6px rgba(60,220,255,.6);}
+  .upgPrice{font-size:9.5px;font-weight:900;color:#ffd166;white-space:nowrap;}
+
+  #scDialog{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;
+    background:rgba(3,6,11,.74);}
+  #scDialog.hide{display:none;}
+  .dlgBox{width:min(76vw,470px);padding:15px 17px;border-radius:17px;
+    background:linear-gradient(180deg,rgba(20,30,46,.99),rgba(8,13,21,.99));
+    border:1px solid rgba(90,200,255,.3);box-shadow:0 24px 60px rgba(0,0,0,.7);}
+  .dlgWho{font-size:9px;letter-spacing:.2em;font-weight:900;color:#5ce0ff;}
+  .dlgText{font-size:12.5px;line-height:1.5;color:#e6f1ff;margin:7px 0 12px;min-height:38px;}
+  #btnBuy.lock{background:linear-gradient(180deg,#2a2330,#150f18);border-color:rgba(255,180,90,.35);color:#ffcf9a;}
+
+  @media (max-height: 380px){
+    .profile .cash{font-size:13px;} .bigbtn b{font-size:15px;} .bigbtn{padding:9px 13px;}
+    .loadLogo{font-size:34px;} .carCard{padding:6px 8px;}
+  }
 </style>
 </head>
 <body>
 <div id="game">
   <canvas id="cv"></canvas>
 
-          <div id="hud">
+                                <div id="hud">
     <div class="topbar">
       <div>
         <div id="track"><div id="trackFill"></div><div id="trackRival"></div></div>
@@ -287,47 +409,93 @@
     <div id="msg"></div>
   </div>
 
-  <div class="screen" id="scMenu">
+  <div id="scLoad">
+    <div class="loadBox">
+      <div class="loadLogo">DRAG <span>3D</span></div>
+      <div class="loadSub">1/4 МИЛИ · РЕАЛЬНЫЙ WEBGL</div>
+      <div class="loadBar"><i id="loadFill"></i></div>
+      <div class="loadRow"><b id="loadPct">0%</b><span id="loadStep">инициализация…</span></div>
+      <div class="loadTip" id="loadTip">…</div>
+    </div>
+  </div>
+
+  <div class="screen hide" id="scMenu">
     <div class="col">
       <div class="head">
         <h1>DRAG <span>3D</span></h1>
-        <div style="display:flex;gap:8px"><div class="iconbtn" id="btnInstall" style="display:none">⬇</div><div class="iconbtn" id="btnFs">⛶</div></div>
-      </div>
-      <div class="sub">1/4 МИЛИ · РЕАЛЬНЫЙ WEBGL · С ВИДУ СБОКУ</div>
-      <div class="card">
-        <div class="hint">
-          <b>Старт:</b> держи GAS и отпусти/нажми на зелёный свет (окно 0.3 с). Рано — фальстарт, −1 с.<br>
-          <b>Заезд:</b> газ держится сам — жми <b>SHIFT</b>, когда шкала входит в зелёную зону.<br>
-          Рано — потеря тяги, в красной зоне — отсечка. <b>N2O</b> — заряд ускорения.
+        <div style="display:flex;gap:6px">
+          <div class="iconbtn" id="muteBtn">🔊</div>
+          <div style="display:flex;gap:8px"><div class="iconbtn" id="btnInstall" style="display:none">⬇</div><div class="iconbtn" id="btnFs">⛶</div></div>
         </div>
       </div>
-      <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
-        <span class="tag">WEBGL 3D</span><span class="tag">3 МАШИНЫ</span><span class="tag">4 СОБЫТИЯ</span><span class="tag">ТЮНИНГ</span>
+      <div class="sub">1/4 МИЛИ · 8 МАРОК · 24 МАШИНЫ · 16 ЗАЕЗДОВ</div>
+
+      <div class="profile">
+        <div><div class="lbl">БАЛАНС</div><div class="cash"><b id="menuCash">0</b><span>₡</span></div></div>
+        <div><div class="lbl">ГАРАЖ</div><div class="cash"><b id="menuCars">1</b><span>/24</span></div></div>
+        <div><div class="lbl">КАРЬЕРА</div><div class="cash"><b id="menuProg">0</b><span>%</span></div></div>
       </div>
+
+      <div class="menuBtns">
+        <div class="bigbtn" id="btnCareer">
+          <b>КАРЬЕРА</b><span id="nextRaceLbl">Глава 1 · СВЕТОФОР</span>
+        </div>
+        <div class="two">
+          <div class="bigbtn small" id="btnDealer"><b>МАГАЗИН</b><span>24 МАШИНЫ</span></div>
+          <div class="bigbtn small" id="btnGarageMenu"><b>ГАРАЖ</b><span>ТЮНИНГ</span></div>
+        </div>
+      </div>
+
+      <div class="chips"><span class="tag">WEBGL 3D</span><span class="tag">СЮЖЕТ</span><span class="tag">8 МАРОК</span><span class="tag">ТЮНИНГ</span></div>
       <div id="installHint" style="display:none;margin-top:8px;max-width:300px;font-size:9px;line-height:1.6;color:#a8bcd8;
         background:#0c1421;border:1px solid rgba(43,209,255,.3);border-radius:10px;padding:7px 9px">
         Как приложение: «Поделиться» → «На экран Домой», потом открыть с иконки.
       </div>
-      <div style="flex:1;max-height:34px"></div>
-      <div class="cta" id="btnStart">В ГАРАЖ</div>
+      <div id="installHintAnchor"></div>
+    </div>
+    <div class="free"></div>
+  </div>
+
+  <div class="screen hide" id="scCareer">
+    <div class="col">
+      <div class="topnav">
+        <div class="back" id="careerBack">‹</div>
+        <div class="navTitle">КАРЬЕРА</div>
+        <div class="navCash"><b id="careerCash">0</b> ₡</div>
+      </div>
+      <div class="scrollArea"><div id="careerList"></div></div>
+      <div id="raceDetail"></div>
+      <div class="cta" id="btnRace">НА СТАРТ</div>
+    </div>
+    <div class="free"></div>
+  </div>
+
+  <div class="screen hide" id="scDealer">
+    <div class="col">
+      <div class="topnav">
+        <div class="back" id="dealerBack">‹</div>
+        <div class="navTitle">МАГАЗИН</div>
+        <div class="navCash"><b id="dealerCash">0</b> ₡</div>
+      </div>
+      <div class="brandrow" id="brandRow"></div>
+      <div class="scrollArea"><div id="dealerList" class="carList"></div></div>
+      <div class="cta" id="btnBuy">КУПИТЬ</div>
     </div>
     <div class="free"></div>
   </div>
 
   <div class="screen hide" id="scGarage">
     <div class="col">
-      <div class="head">
-        <div>
-          <div class="lbl" style="font-size:9px;">БАЛАНС</div>
-          <div class="cash"><b id="cashV">0</b> <span style="font-size:11px;color:#7d90ad">₡</span></div>
-        </div>
-        <div class="iconbtn" id="muteBtn2">🔊</div>
+      <div class="topnav">
+        <div class="back" id="garageBack">‹</div>
+        <div class="navTitle">ГАРАЖ</div>
+        <div class="navCash"><b id="cashV">0</b> ₡</div>
       </div>
       <div class="scrollArea">
-        <div id="carsWrap"></div>
-        <div id="garageBody" style="padding-bottom:6px"></div>
+        <div id="garageList" class="carList"></div>
+        <div id="tuneWrap"></div>
       </div>
-      <div class="cta" id="btnRace">ЗАЕЗД</div>
+      <div class="cta" id="btnGo">ВЫЕХАТЬ · КАРЬЕРА</div>
     </div>
     <div class="free"></div>
   </div>
@@ -349,14 +517,22 @@
         <div class="stat" style="font-size:10px"><span>ИДЕАЛЬНЫЕ ПЕРЕКЛЮЧЕНИЯ</span><div style="flex:1"></div><b id="resShift" style="color:#5cff9d">0/0</b></div>
         <div class="stat" style="font-size:10px"><span>ОТРЫВ НА ФИНИШЕ</span><div style="flex:1"></div><b id="resGap" style="color:#cfe0f7">0.00 с</b></div>
         <div class="stat" style="font-size:10px"><span>РЕКОРД ТРАССЫ</span><div style="flex:1"></div><b id="resBest" style="color:#ffd166">0.00</b></div>
-        <div class="hint" style="margin-top:8px" id="resTip">Жми SHIFT ровно в момент, когда шкала входит в зелёную зону.</div>
+        <div class="hint" style="margin-top:8px" id="resTip">Жми SHIFT ровно в момент, когда стрелка входит в красную зону.</div>
       </div>
       <div class="btnline">
-        <div class="cta grey" id="btnGarage">В ГАРАЖ</div>
+        <div class="cta grey" id="btnGarage">В КАРЬЕРУ</div>
         <div class="cta" id="btnAgain">ЕЩЁ ЗАЕЗД</div>
       </div>
     </div>
     <div class="free"></div>
+  </div>
+</div>
+
+<div id="scDialog" class="hide">
+  <div class="dlgBox">
+    <div class="dlgWho" id="dlgWho">СОПЕРНИК</div>
+    <div class="dlgText" id="dlgText"></div>
+    <div class="cta" id="dlgNext">ДАЛЬШЕ</div>
   </div>
 </div>
 
@@ -381,6 +557,197 @@ const rnd = (a,b) => a + Math.random()*(b-a);
 const fmt = n => Math.round(n).toLocaleString('ru-RU');
 
 
+/* ================= каталог: марки, машины, сюжет ================= */
+/* Марки вымышленные, но силуэты и характер — узнаваемые (реальные логотипы и названия — лицензия). */
+const BRANDS = [
+  { id:'wolf',   name:'WOLF',      country:'DE', col:'#cfd8e3' },
+  { id:'bavaria',name:'BAVARIA',   country:'DE', col:'#7fb4ff' },
+  { id:'sturm',  name:'STURM',     country:'DE', col:'#ffd166' },
+  { id:'kaiju',  name:'KAIJU',     country:'JP', col:'#ff4d5e' },
+  { id:'arashi', name:'ARASHI',    country:'JP', col:'#4da3ff' },
+  { id:'iron',   name:'IRONHORSE', country:'US', col:'#ff8a3d' },
+  { id:'rosso',  name:'ROSSO',     country:'IT', col:'#ff3b30' },
+  { id:'toro',   name:'TORO',      country:'IT', col:'#8dff6b' }
+];
+
+const CARS = [
+  /* -------- 1 ступень: старт -------- */
+  { id:'hatch', brand:'wolf',    name:'GTI 2.0T',      tag:'ХЭТЧБЕК · ПЕРЕДНИЙ', eng:'2.0 turbo · 245 л.с.', type:'hatch',
+    price:0,      a0:9.0,  vmax:196, tier:1, col:0xe6483c, css:'#e6483c' },
+  { id:'civet', brand:'kaiju',   name:'CIVET Si',      tag:'ХЭТЧБЕК · ПЕРЕДНИЙ', eng:'1.6 VTEC · 205 л.с.', type:'hatch', sh:{sz:0.98, sy:0.97, sw:1.03},
+    price:34000,  a0:9.3,  vmax:208, tier:1, col:0x2f8ef2, css:'#2f8ef2' },
+  { id:'b320', brand:'bavaria',  name:'320i COUPE',    tag:'КУПЕ · ЗАДНИЙ',      eng:'2.0 turbo · 258 л.с.', type:'sedan', sh:{sz:1.02, roofY:1.43},
+    price:52000,  a0:9.7,  vmax:218, tier:1, col:0x8fa0b4, css:'#8fa0b4' },
+  { id:'taurus',brand:'iron',    name:'TAURUS V6',     tag:'СЕДАН · ЗАДНИЙ',     eng:'3.5 V6 · 290 л.с.',   type:'sedan', sh:{sz:1.05, sy:1.02, sw:1.04},
+    price:61000,  a0:9.9,  vmax:224, tier:1, col:0x3b4a5a, css:'#3b4a5a' },
+
+  /* -------- 2 ступень -------- */
+  { id:'sport', brand:'kaiju',   name:'SILVIA S15',    tag:'КУПЕ · ЗАДНИЙ',      eng:'2.0 turbo · 320 л.с.', type:'sport',
+    price:96000,  a0:10.8, vmax:238, tier:2, col:0xf2f5f8, css:'#f2f5f8' },
+  { id:'katana',brand:'arashi',  name:'KATANA 2JZ',    tag:'КУПЕ · ЗАДНИЙ',      eng:'3.0 2JZ · 380 л.с.',  type:'sport', sh:{sz:1.02, sy:0.98},
+    price:128000, a0:11.3, vmax:252, tier:2, col:0xff7a1a, css:'#ff7a1a' },
+  { id:'muster',brand:'iron',    name:'MUSTER 5.0',    tag:'МАСКЛ · ЗАДНИЙ',     eng:'5.0 V8 · 460 л.с.',   type:'muscle', sh:{sw:1.05, sy:1.03, roofY:1.40},
+    price:152000, a0:11.6, vmax:250, tier:2, col:0x1e3f7a, css:'#1e3f7a' },
+  { id:'m3',    brand:'bavaria', name:'M3 COUPE',      tag:'КУПЕ · ЗАДНИЙ',      eng:'3.2 R6 · 343 л.с.',   type:'sport', sh:{sz:1.03, roofY:1.30, sw:1.02},
+    price:178000, a0:11.9, vmax:260, tier:2, col:0xf2c414, css:'#f2c414' },
+  { id:'challa',brand:'iron',    name:'CHALLA 6.4',    tag:'МАСКЛ · ЗАДНИЙ',     eng:'6.4 HEMI · 485 л.с.', type:'muscle', sh:{sz:1.04, sw:1.06, roofY:1.38},
+    price:196000, a0:12.1, vmax:262, tier:2, col:0x8e1f1f, css:'#8e1f1f' },
+
+  /* -------- 3 ступень -------- */
+  { id:'skyliner',brand:'kaiju', name:'SKYLINER 34',   tag:'КУПЕ · ПОЛНЫЙ',      eng:'2.6 RB26 · 420 л.с.', type:'sport', sh:{sz:1.02, sw:1.03},
+    price:268000, a0:12.6, vmax:272, tier:3, col:0x2b4a7a, css:'#2b4a7a' },
+  { id:'m5',    brand:'bavaria', name:'M5 V10',        tag:'СЕДАН · ЗАДНИЙ',     eng:'5.0 V10 · 507 л.с.',  type:'sedan', sh:{sz:1.04, roofY:1.39},
+    price:296000, a0:12.8, vmax:280, tier:3, col:0x30343c, css:'#30343c' },
+  { id:'sabra', brand:'arashi',  name:'SABRA MK4',     tag:'КУПЕ · ЗАДНИЙ',      eng:'3.0 turbo · 480 л.с.',type:'sport', sh:{sy:0.97, roofY:1.27},
+    price:315000, a0:13.0, vmax:288, tier:3, col:0xd6dde5, css:'#d6dde5' },
+  { id:'turbo', brand:'sturm',   name:'TURBO S 991',   tag:'СУПЕРКАР · ПОЛНЫЙ',  eng:'3.8 twin · 580 л.с.', type:'super',
+    price:340000, a0:13.4, vmax:300, tier:3, col:0xe8e8ea, css:'#e8e8ea' },
+  { id:'f420',  brand:'rosso',   name:'F-420 ITALIA',  tag:'СУПЕРКАР · ЗАДНИЙ',  eng:'4.3 V8 · 570 л.с.',   type:'super', sh:{sz:1.02, sy:0.97},
+    price:480000, a0:13.9, vmax:308, tier:3, col:0xd21f1f, css:'#d21f1f' },
+
+  /* -------- 4 ступень -------- */
+  { id:'super', brand:'toro',    name:'GALLO 5.2',     tag:'СУПЕРКАР · ПОЛНЫЙ',  eng:'5.2 V10 · 610 л.с.',  type:'super', sh:{spoiler:true},
+    price:620000, a0:14.3, vmax:315, tier:4, col:0xf2c414, css:'#f2c414' },
+  { id:'r8',    brand:'wolf',    name:'R8 V10 PLUS',   tag:'СУПЕРКАР · ПОЛНЫЙ',  eng:'5.2 V10 · 610 л.с.',  type:'super', sh:{sy:0.98},
+    price:690000, a0:14.4, vmax:318, tier:4, col:0x59616b, css:'#59616b' },
+  { id:'vettz', brand:'iron',    name:'VETT ZR1',      tag:'МАСКЛ · ЗАДНИЙ',     eng:'6.2 компр. · 755 л.с.',type:'muscle', sh:{sy:0.90, sz:1.02, roofY:1.12},
+    price:560000, a0:14.1, vmax:312, tier:4, col:0xf5b301, css:'#f5b301' },
+  { id:'f488',  brand:'rosso',   name:'F-488 GTB',     tag:'СУПЕРКАР · ЗАДНИЙ',  eng:'3.9 twin · 670 л.с.', type:'super', sh:{sz:1.02, sy:0.98},
+    price:780000, a0:14.8, vmax:325, tier:4, col:0xe01a1a, css:'#e01a1a' },
+  { id:'gemini',brand:'sturm',   name:'GEMINI 918',    tag:'ГИПЕРКАР · ПОЛНЫЙ',  eng:'4.6 гибрид · 887 л.с.',type:'hyper', sh:{sz:1.03, sy:0.96},
+    price:940000, a0:15.3, vmax:340, tier:4, col:0xeef2f6, css:'#eef2f6' },
+  { id:'avent', brand:'toro',    name:'AVENT 6.5',     tag:'ГИПЕРКАР · ПОЛНЫЙ',  eng:'6.5 V12 · 770 л.с.',  type:'hyper', sh:{sz:1.06, roofY:1.06},
+    price:1050000,a0:15.6,vmax:350, tier:4, col:0x8dff6b, css:'#8dff6b' },
+  { id:'laf9',  brand:'rosso',   name:'LAF-9',         tag:'ГИПЕРКАР · ГИБРИД',  eng:'6.3 V12+E · 963 л.с.',type:'hyper', sh:{sz:1.05, sy:0.94, roofY:1.04},
+    price:1240000,a0:16.0,vmax:355, tier:4, col:0xc0161a, css:'#c0161a' },
+  { id:'nsxr',  brand:'arashi',  name:'NSX-R GT',      tag:'ГИПЕРКАР · ПОЛНЫЙ',  eng:'3.5 гибрид · 610 л.с.',type:'hyper', sh:{sy:0.97},
+    price:1380000,a0:15.9,vmax:352, tier:4, col:0x2f6ef2, css:'#2f6ef2' },
+  { id:'gtr35', brand:'kaiju',   name:'GTR NISMO 35',  tag:'ГИПЕРКАР · ПОЛНЫЙ',  eng:'3.8 twin · 600 л.с.', type:'hyper', sh:{sz:1.02},
+    price:1500000,a0:16.2,vmax:360, tier:4, col:0xa9b4c0, css:'#a9b4c0' },
+  { id:'m8gtr', brand:'bavaria', name:'M8 GTR',        tag:'ГИПЕРКАР · ПОЛНЫЙ',  eng:'4.4 twin · 640 л.с.', type:'hyper', sh:{sz:1.05, roofY:1.12},
+    price:1620000,a0:16.4,vmax:365, tier:4, col:0x1b2028, css:'#1b2028' }
+];
+
+const CAR_BY_ID = {};
+CARS.forEach(c => { CAR_BY_ID[c.id] = c; });
+
+const MAXLVL = { e:4, t:4, n:3 };
+const UPGR = {
+  e: { name:'ДВИГАТЕЛЬ', cost:[9000,19000,36000,64000], icon:'⚙' },
+  t: { name:'ШИНЫ',      cost:[7000,15000,28000,50000], icon:'◎' },
+  n: { name:'НИТРО',     cost:[11000,24000,44000],      icon:'⚡' }
+};
+
+/* ================= сюжет ================= */
+const STORY = [
+  { id:'c1', title:'ПЕРВЫЙ СВЕТ', sub:'Глава 1 · Ночной город', theme:'e1',
+    intro:'Ты купил хэтчбек на последние. Дядя Гриша сказал: «Покажи, чего стоишь на светофоре».',
+    races:[
+      { id:'r1', name:'СВЕТОФОР', desc:'Костя Койот на CIVET Si. Он дерзкий, но тормозит рано.',
+        rival:'КОСТЯ КОЙОТ', rivalCar:'civet', reward:7000, a0:8.4, vmax:180, skill:0.74,
+        before:['Костя: «Это что, хэтчбек? Серьёзно?»','Ты: «Проверим на четверти мили».'],
+        after:['Костя: «Ладно… ты не так прост».','Дядя Гриша: «Неплохо. Дальше будет злее».'] },
+      { id:'r2', name:'ПРОСПЕКТ', desc:'Лиза Штиль на 320i. Аккуратная, идеальные переключения.',
+        rival:'ЛИЗА ШТИЛЬ', rivalCar:'b320', reward:9000, a0:9.2, vmax:196, skill:0.80,
+        before:['Лиза: «Не люблю грязь. Но тебя проеду».','Ты: «Начнём».'],
+        after:['Лиза: «Хороший старт. Мне понравилось».'] },
+      { id:'r3', name:'ТОННЕЛЬ', desc:'Толян Ржавый — старый «Таурус» с живым мотором.',
+        rival:'ТОЛЯН РЖАВЫЙ', rivalCar:'taurus', reward:12000, a0:9.7, vmax:210, skill:0.84,
+        before:['Толян: «Ржавчина едет быстрее, чем выглядит».','Ты: «Посмотрим».'],
+        after:['Толян: «Гараж №9 зовёт. Не заставляй ждать».'] },
+      { id:'boss1', name:'ГАРАЖ №9 · БОСС', desc:'Дядя Гриша. Учит не газом, а таймингом.',
+        rival:'ДЯДЯ ГРИША', rivalCar:'muster', reward:28000, a0:11.4, vmax:246, skill:0.88, boss:true,
+        before:['Гриша: «Смотри мне в глаза. И на ёлку».','Ты: «Поехали».'],
+        after:['Гриша: «Теперь ты в деле. Промзона ждёт».'] }
+    ]},
+  { id:'c2', title:'ПРОМЗОНА', sub:'Глава 2 · Ржавый рай', theme:'e2',
+    intro:'Промзона не прощает ошибок: бетон, колдобины и люди, которые едут на чистом адреналине.',
+    races:[
+      { id:'r4', name:'ЭСТАКАДА', desc:'Близнец Хром #1 на KATANA. Турбо, который не спит.',
+        rival:'ХРОМ · ПЕРВЫЙ', rivalCar:'katana', reward:18000, a0:11.2, vmax:236, skill:0.86,
+        before:['Хром: «Нас двое. Ты — один».','Ты: «Мне хватит».'],
+        after:['Хром: «Второй будет злее».'] },
+      { id:'r5', name:'АНГАР 7', desc:'Кастет на CHALLA 6.4. Американский способ решать споры.',
+        rival:'КАСТЕТ', rivalCar:'challa', reward:22000, a0:11.9, vmax:250, skill:0.88,
+        before:['Кастет: «V8 против твоего ведра?»','Ты: «Увидишь».'],
+        after:['Кастет: «Мотор у тебя живой. Уважаю».'] },
+      { id:'r6', name:'КРАСНАЯ ВЕТКА', desc:'Пуля на M3. Едет по идеальной линии.',
+        rival:'ПУЛЯ', rivalCar:'m3', reward:26000, a0:12.0, vmax:258, skill:0.90,
+        before:['Пуля: «Экономно едешь. Я — нет».','Ты: «Тогда не отставай».'],
+        after:['Пуля: «Серый Волк знает твоё имя».'] },
+      { id:'boss2', name:'СЕРЫЙ ВОЛК · БОСС', desc:'Серый Волк на заряженном GTI. Быстрый и наглый.',
+        rival:'СЕРЫЙ ВОЛК', rivalCar:'skyliner', reward:52000, a0:12.7, vmax:270, skill:0.93, boss:true,
+        before:['Волк: «Промзона моя. Докажи обратное».','Ты: «Уже доказываю».'],
+        after:['Волк: «Пригород. Там правит Куколд».'] }
+    ]},
+  { id:'c3', title:'ПРИГОРОД', sub:'Глава 3 · Тихие улицы, злые моторы', theme:'e3',
+    intro:'За городом дороги чище, а люди — нет. Куколд держит пригород и не любит новых.',
+    races:[
+      { id:'r7', name:'АЛЛЕЯ', desc:'Макс Пуля на M5 V10. Тихий седан с громким сердцем.',
+        rival:'МАКС ПУЛЯ', rivalCar:'m5', reward:30000, a0:12.8, vmax:276, skill:0.91,
+        before:['Макс: «Тут не город. Тут я».','Ты: «Первая передача — моя».'],
+        after:['Макс: «Хорош. Куколд уже выехал».'] },
+      { id:'r8', name:'КОЛЬЦО', desc:'Ночная Смена на TURBO S. Немецкая точность.',
+        rival:'НОЧНАЯ СМЕНА', rivalCar:'turbo', reward:36000, a0:13.3, vmax:288, skill:0.92,
+        before:['Смена: «Мы работаем ночью. И выигрываем».','Ты: «Сегодня смена моя».'],
+        after:['Смена: «Передай Куколду: он следующий».'] },
+      { id:'r9', name:'СЕРПАНТИН', desc:'Тень на SABRA MK4. Тот самый мотор из легенд.',
+        rival:'ТЕНЬ', rivalCar:'sabra', reward:44000, a0:13.5, vmax:292, skill:0.93,
+        before:['Тень: «Меня не видно. Меня только слышно».','Ты: «Услышал. Поехали».'],
+        after:['Тень: «Куколд боится таких, как ты».'] },
+      { id:'boss3', name:'КУКОЛД · БОСС', desc:'Куколд на пригородном монстре. Старт — его козырь.',
+        rival:'КУКОЛД', rivalCar:'f420', reward:80000, a0:14.0, vmax:305, skill:0.95, boss:true,
+        before:['Куколд: «Ты дошёл. Дальше — город без правил».','Ты: «Мне туда и надо».'],
+        after:['Куколд: «Доктор Т. Он не проигрывает. Пока».'] }
+    ]},
+  { id:'c4', title:'ГОРОД БЕЗ ПРАВИЛ', sub:'Глава 4 · Финал', theme:'e4',
+    intro:'Доктор Т держит весь город. У него гиперкары и ни одного поражения. Пока.',
+    races:[
+      { id:'r10', name:'НУЛЕВОЙ КИЛОМЕТР', desc:'Фанат на AVENT 6.5. Просто очень громко.',
+        rival:'ФАНАТ', rivalCar:'avent', reward:60000, a0:15.2, vmax:330, skill:0.94,
+        before:['Фанат: «V12. Двенадцать причин тебя не слышать».','Ты: «Одну я найду».'],
+        after:['Фанат: «Доктор Т уже посмотрел запись».'] },
+      { id:'r11', name:'МОСТ', desc:'Зеро на LAF-9. Гибрид, который выстреливает.',
+        rival:'ЗЕРО', rivalCar:'laf9', reward:75000, a0:15.8, vmax:346, skill:0.95,
+        before:['Зеро: «Мой мотор и электричество. Твой — только бензин».','Ты: «Бензина хватит».'],
+        after:['Зеро: «Он выйдет сам. Он всегда выходит».'] },
+      { id:'r12', name:'ПОСЛЕДНИЙ ПОВОРОТ', desc:'Двойник на GTR NISMO. Копия твоего стиля.',
+        rival:'ДВОЙНИК', rivalCar:'gtr35', reward:90000, a0:16.0, vmax:352, skill:0.96,
+        before:['Двойник: «Я знаю, когда ты жмёшь. Я — это ты».','Ты: «Тогда я нажму раньше».'],
+        after:['Двойник: «Доктор Т ждёт на финише».'] },
+      { id:'boss4', name:'ДОКТОР Т · ФИНАЛ', desc:'Доктор Т на M8 GTR. Ни одного поражения за пять лет.',
+        rival:'ДОКТОР Т', rivalCar:'m8gtr', reward:200000, a0:16.3, vmax:362, skill:0.98, boss:true,
+        before:['Доктор Т: «Ты дошёл на хэтчбеке. Это уже история».','Ты: «Напишем финал».'],
+        after:['Доктор Т: «…Хороший заезд».','Ты: «Город теперь без хозяина».'] }
+    ]}
+];
+
+/* плоский список заездов + производные поля */
+const EVENTS = [];
+STORY.forEach((ch, ci) => {
+  ch.races.forEach((r, ri) => {
+    EVENTS.push(Object.assign({}, r, {
+      chapter: ch.id, chapterTitle: ch.title, theme: ch.theme,
+      chapterIdx: ci, raceIdx: ri,
+      need: EVENTS.length ? EVENTS[EVENTS.length-1].id : null
+    }));
+  });
+});
+const EVENT_BY_ID = {};
+EVENTS.forEach(e => { EVENT_BY_ID[e.id] = e; });
+
+/* фразы на загрузке */
+const LOAD_TIPS = [
+  'Жми SHIFT, когда стрелка входит в красную зону 7–8.',
+  'Идеальное переключение даёт рывок — 5 таких заездов делают разницу.',
+  'N2O держи на последнюю треть дистанции.',
+  'Фальстарт стоит секунды. Держи GAS и отпусти на зелёный.',
+  'Низкий профиль камеры (🎥) помогает видеть соперника.',
+  'Тюнинг шин влияет на старт сильнее, чем кажется.',
+  'После победы в заезде открывается следующая точка сюжета.',
+  'Продавать машины нельзя — но гараж собирается на всю карьеру.'
+];
+
 /* ================= сохранение ================= */
 const store = {
   d: { cash: 30000, own:{hatch:true}, sel:'hatch', upg:{hatch:{e:0,t:0,n:0}}, won:{}, best:{}, sound:true },
@@ -389,24 +756,7 @@ const store = {
 };
 store.load();
 
-/* ================= данные ================= */
-const CARS = [
-  { id:'hatch', name:'HATCH 1.8T', tag:'ХЭТЧБЕК · ПЕРЕДНИЙ', price:0,      a0:9.0,  vmax:196, col:0xe6483c, css:'#e6483c', type:'hatch' },
-  { id:'sport', name:'SPORT V6',   tag:'КУПЕ · ЗАДНИЙ',      price:48000,  a0:10.8, vmax:238, col:0x2f8ef2, css:'#2f8ef2', type:'sport' },
-  { id:'super', name:'SUPER V8',   tag:'СУПЕРКАР · ПОЛНЫЙ',  price:145000, a0:13.6, vmax:296, col:0xf2c414, css:'#f2c414', type:'super' }
-];
-const UPGR = {
-  e: { name:'ДВИГАТЕЛЬ', cost:[9000,19000,36000,64000] },
-  t: { name:'ШИНЫ',     cost:[7000,15000,28000,50000] },
-  n: { name:'НИТРО',    cost:[11000,24000,44000] }
-};
-const MAXLVL = { e:4, t:4, n:3 };
-const EVENTS = [
-  { id:'e1', name:'НОЧНОЙ ГОРОД', reward:7000,  a0:6.7,  vmax:160, skill:0.72, need:null },
-  { id:'e2', name:'ПРОМЗОНА',     reward:16000, a0:8.4,  vmax:200, skill:0.84, need:'e1' },
-  { id:'e3', name:'ПРИГОРОД',     reward:32000, a0:9.9,  vmax:250, skill:0.90, need:'e2' },
-  { id:'e4', name:'БОСС',         reward:70000, a0:12.4, vmax:300, skill:0.95, need:'e3' }
-];
+/* ================= данные (каталог, сюжет) — в blocks/meta.js ================= */
 const DIST = 402.3;
 const GO_T = 2.9;
 const GEAR_TQ  = [0, 1.00, 0.94, 0.85, 0.74, 0.62, 0.52];
@@ -421,7 +771,7 @@ function carById(id){ return CARS.find(c=>c.id===id); }
 function stats(id){
   const c = carById(id);
   const u = store.d.upg[id] || {e:0,t:0,n:0};
-  return { id, name:c.name, col:c.col, type:c.type,
+  return { id, name:c.name, col:c.col, type:c.type, shape:c.sh||null,
     a0: c.a0*(1+0.07*u.e), vmax:(c.vmax/3.6)*(1+0.028*u.e),
     win:0.88, grip:1+0.04*u.t, nitro:1+u.n };
 }
@@ -916,6 +1266,26 @@ const CARCFG = {
   }
 };
 
+/* ---- производные кузова: седан, маскл, гиперкар ---- */
+function deriveCfg(base, o){
+  const b = JSON.parse(JSON.stringify(base));
+  const sz = o.sz || 1, sy = o.sy || 1, sw = o.sw || 1;
+  b.frontZ *= sz; b.rearZ *= sz; b.w *= sw;
+  b.wheelX *= sw; b.wheelR *= (o.wr || 1); b.wheelW *= (o.ww || 1);
+  b.wheelZ = b.wheelZ.map(z => z*sz);
+  b.st = b.st.map(r => [r[0]*sz, r[1]*sy, Math.min(1.02, r[2]*sw), r[3]*sy]);
+  b.cab = { z0:b.cab.z0*sz, z1:b.cab.z1*sz, r0:b.cab.r0*sz, r1:b.cab.r1*sz,
+            roofY:b.cab.roofY*sy, baseY:b.cab.baseY*sy, ws:b.cab.ws };
+  if(o.roofY) b.cab.roofY = o.roofY;
+  if(o.cabZ) { b.cab.z0 *= o.cabZ; b.cab.z1 *= o.cabZ; }
+  b.headY *= sy; b.tailY *= sy;
+  if(o.spoiler !== undefined) b.spoiler = o.spoiler;
+  return b;
+}
+CARCFG.sedan  = deriveCfg(CARCFG.hatch, {sz:1.13, sy:1.02, sw:1.02, roofY:1.44, ww:1.03});
+CARCFG.muscle = deriveCfg(CARCFG.sport, {sz:1.09, sy:1.06, sw:1.05, roofY:1.36, spoiler:true, wr:1.02});
+CARCFG.hyper  = deriveCfg(CARCFG.super, {sz:1.02, sy:0.95, sw:1.06, roofY:1.10, wr:1.03, ww:1.08});
+
 /* сплайновая интерполяция профиля кузова по длине */
 function cr(p0,p1,p2,p3,t){
   const t2 = t*t, t3 = t2*t;
@@ -988,13 +1358,17 @@ function buildLoft(stations, segs, paintAbove){
 }
 
 function cabStations(cfg, n){
-  const c = cfg.cab, out = [], hMax = c.roofY - c.baseY;
+  const c = cfg.cab, out = [], hMax = Math.max(0.05, c.roofY - c.baseY);
   for(let i=0;i<=n;i++){
     const z = c.z0 + (c.z1-c.z0)*i/n;
     let h;
-    if(z <= c.r0){ const u = (z-c.z0)/(c.r0-c.z0); h = hMax*Math.pow(u,0.62); }
-    else if(z >= c.r1){ const u = (c.z1-z)/(c.z1-c.r1); h = hMax*Math.pow(u,0.78); }
-    else h = hMax;
+    if(z <= c.r0){
+      const u = Math.max(0, Math.min(1, (z-c.z0)/Math.max(1e-4, c.r0-c.z0)));
+      h = hMax*Math.pow(u,0.62);
+    } else if(z >= c.r1){
+      const u = Math.max(0, Math.min(1, (c.z1-z)/Math.max(1e-4, c.z1-c.r1)));
+      h = hMax*Math.pow(u,0.78);
+    } else h = hMax;
     const k = Math.min(1, h/hMax);
     out.push({ z, y0:c.baseY-0.08, y1:c.baseY + Math.max(0.014,h),
                w: cfg.w*c.ws*(0.76 + 0.24*Math.pow(k,0.4)), p:5.4 });
@@ -1064,8 +1438,11 @@ function box(w,h,d,mat,x,y,z,rx,ry,rz){
   return m;
 }
 
-function makeCar(type, colorHex){
-  const cfg = CARCFG[type] || CARCFG.sport;
+function shapeKey(type, shape){ return type + '|' + (shape ? JSON.stringify(shape) : ''); }
+
+function makeCar(type, colorHex, shape){
+  const baseCfg = CARCFG[type] || CARCFG.sport;
+  const cfg = (shape && Object.keys(shape).length) ? deriveCfg(baseCfg, shape) : baseCfg;
   const g = new THREE.Group();
   const paint = new THREE.MeshPhysicalMaterial({
     color:colorHex, metalness:0.55, roughness:0.20,
@@ -1244,13 +1621,26 @@ function makeCar(type, colorHex){
   sh.rotation.x = -Math.PI/2; sh.position.set(0, 0.012, 0);
   g.add(sh);
 
-  g.userData = { type, wheels, paint, tailMat, headMat:MAT.head, glowS:tailGlow,
+  g.userData = { type, shape:shape||null, key:shapeKey(type, shape), wheels, paint, tailMat, headMat:MAT.head, glowS:tailGlow,
                  exh:{ z:cfg.rearZ+0.12, y:0.33, x:cfg.w*0.42 } };
   return g;
 }
 
 let playerCar = makeCar('hatch', 0xe6483c); scene.add(playerCar); playerCar.visible = false;
-const rivalCar  = makeCar('sport', 0xc9d4e8); scene.add(rivalCar);  rivalCar.visible = false;
+let rivalCar  = makeCar('sport', 0xc9d4e8); scene.add(rivalCar);  rivalCar.visible = false;
+
+function rebuildRivalCar(type, col, shape){
+  if(rivalCar.userData.key !== shapeKey(type, shape)){
+    const pz = rivalCar.position.clone();
+    scene.remove(rivalCar);
+    const nc = makeCar(type, col, shape);
+    nc.position.copy(pz); nc.visible = false;
+    scene.add(nc);
+    rivalCar = nc;
+  } else {
+    rivalCar.userData.paint.color.setHex(col);
+  }
+}
 
 /* ================= частицы ================= */
 // пыль/дым от колёс
@@ -1362,7 +1752,8 @@ let curEvent = EVENTS[0];
 function startRace(ev){
   curEvent = ev || curEvent;
   const ps = stats(store.d.sel);
-  const riv = { id:'rival', name:ev.name, col:0xc9d4e8, type:'sport',
+  const rc = CAR_BY_ID[ev.rivalCar] || { type:'sport', col:0xc9d4e8 };
+  const riv = { id:'rival', name:ev.rival || ev.name, col:rc.col, type:rc.type,
     a0:ev.a0, vmax:ev.vmax/3.6, win:0.88, grip:1, nitro:0, skill:ev.skill };
   R.p = newRunner(ps, false);
   R.r = newRunner(riv, true);
@@ -1373,6 +1764,7 @@ function startRace(ev){
 
   // 3D: собрать машины под выбранную тачку
   rebuildPlayerCar();
+  rebuildRivalCar(rc.type, rc.col, rc.sh);
   playerCar.visible = true; rivalCar.visible = true;
   rivalCar.position.set(LANE_R, 0, 0);
   playerCar.position.set(LANE_P, 0, 0);
@@ -1389,10 +1781,10 @@ function startRace(ev){
 function rebuildPlayerCar(){
   const st = stats(store.d.sel);
   // пересобрать геометрию, если сменился тип кузова
-  if(playerCar.userData.type !== st.type){
+  if(playerCar.userData.key !== shapeKey(st.type, st.shape)){
     const oldPos = playerCar.position.clone();
     scene.remove(playerCar);
-    const nc = makeCar(st.type, st.col);
+    const nc = makeCar(st.type, st.col, st.shape);
     nc.position.copy(oldPos);
     nc.visible = true;
     nc.add(flameA); nc.add(flameB);
@@ -1588,9 +1980,17 @@ function endRace(){
     : 'Не хватает скорости: прокачай двигатель или купи машину быстрее. Соперник проехал за '+R.rTime.toFixed(2)+' с.';
   store.save();
 
+  if(win && curEvent.after && curEvent.after.length){
+    setTimeout(()=>playDialog(curEvent.after, null), 500);
+  }
+  if(win){
+    const ne = nextEvent();
+    if(ne) selEvent = ne;
+  }
+  try{ renderCareer(); renderMenu(); }catch(e){}
   showScreen('#scResult');
   renderGarage();
-  enterShowroom();
+  enterShowroom(store.d.sel);
 }
 
 
@@ -2007,15 +2407,30 @@ function doDown(){
   }
 }
 
-/* ================= экраны ================= */
+/* ================= экраны: загрузка, меню, карьера, магазин, гараж ================= */
+const SCREENS = ['#scMenu','#scCareer','#scDealer','#scGarage','#scResult'];
 function showScreen(id){
-  ['#scMenu','#scGarage','#scResult'].forEach(s=>$(s).classList.add('hide'));
-  if(id) $(id).classList.remove('hide');
+  SCREENS.forEach(s=>{ const n = $(s); if(n) n.classList.add('hide'); });
+  if(id && $(id)) $(id).classList.remove('hide');
 }
 
-let selEvent = EVENTS[0];
+/* ---------- прогресс ---------- */
+function isUnlocked(ev){ return !ev.need || !!store.d.won[ev.need]; }
+function nextEvent(){
+  for(const e of EVENTS) if(!store.d.won[e.id] && isUnlocked(e)) return e;
+  return null;
+}
+function careerPct(){ return Math.round(EVENTS.filter(e=>store.d.won[e.id]).length / EVENTS.length * 100); }
+function ownedCount(){ return CARS.filter(c=>store.d.own[c.id]).length; }
+function carLocked(c){
+  if(c.tier >= 4) return !store.d.won['boss3'];
+  if(c.tier === 3) return !store.d.won['boss2'];
+  return false;
+}
+function brandOf(id){ return BRANDS.find(b=>b.id===id) || {name:'—', col:'#7d90ad'}; }
 
-function enterShowroom(){
+/* ---------- шоурум ---------- */
+function enterShowroom(carId){
   trackGroup.visible = false;
   startTree.visible = false;
   playerCar.visible = false;
@@ -2023,101 +2438,246 @@ function enterShowroom(){
   showroom.visible = true;
   showL1.intensity = 330; showL2.intensity = 220; showL3.intensity = 190;
   hemi.intensity = 0.55; moonLight.intensity = 0.85; amb.intensity = 0.45;
-  const st = stats(store.d.sel);
-  if(shopCarRef.userData.type !== st.type){
-    showroom.remove(shopCarRef);
-    const nc = makeCar(st.type, st.col);
-    showroom.add(nc);
-    shopCarRef = nc;
+  const st = stats(carId || store.d.sel);
+  if(!shopCarRef || shopCarRef.userData.key !== shapeKey(st.type, st.shape)){
+    if(shopCarRef) showroom.remove(shopCarRef);
+    shopCarRef = makeCar(st.type, st.col, st.shape);
+    showroom.add(shopCarRef);
   } else {
     shopCarRef.userData.paint.color.setHex(st.col);
   }
 }
 
+/* ---------- меню ---------- */
+function renderMenu(){
+  const cash = $('#menuCash'); if(cash) cash.textContent = fmt(store.d.cash);
+  const cars = $('#menuCars'); if(cars) cars.textContent = ownedCount();
+  const prog = $('#menuProg'); if(prog) prog.textContent = careerPct();
+  const ne = nextEvent();
+  const lbl = $('#nextRaceLbl');
+  if(lbl){
+    lbl.textContent = ne
+      ? (STORY[ne.chapterIdx].title + ' · ' + ne.name)
+      : 'ВСЕ ЗАЕЗДЫ ПРОЙДЕНЫ';
+  }
+  const m2 = $('#muteBtn2'); if(m2) m2.textContent = store.d.sound ? '🔊' : '🔇';
+}
+
+/* ---------- карьера ---------- */
+let selEvent = EVENTS[0];
+
+function renderCareer(){
+  if(!EVENT_BY_ID[selEvent.id]) selEvent = EVENTS[0];
+  if(!isUnlocked(selEvent)) selEvent = EVENTS[0];
+  const wrap = $('#careerList');
+  if(!wrap) return;
+  let html = '';
+  STORY.forEach((ch, ci)=>{
+    const done = ch.races.filter(r=>store.d.won[r.id]).length;
+    html += '<div class="chapHead"><span>'+ch.title+'</span><b>'+done+'/'+ch.races.length+'</b></div>';
+    html += '<div class="chapSub">'+ch.sub+'</div>';
+    ch.races.forEach(r=>{
+      const won = !!store.d.won[r.id];
+      const open = isUnlocked(EVENT_BY_ID[r.id]);
+      const sel = selEvent.id === r.id;
+      html += '<div class="raceRow'+(sel?' sel':'')+(open?'':' lock')+(r.boss?' boss':'')+'" data-ev="'+r.id+'">'+
+        '<div class="rrIcon">'+(won?'✓':(open?(r.boss?'◆':'●'):'×'))+'</div>'+
+        '<div class="rrBody"><div class="rrName">'+r.name+(r.boss?' · БОСС':'')+'</div>'+
+        '<div class="rrRival">'+r.rival+' · '+CAR_BY_ID[r.rivalCar].name+'</div></div>'+
+        '<div class="rrRew">'+fmt(r.reward)+' ₡</div></div>';
+    });
+  });
+  wrap.innerHTML = html;
+
+  const ev = EVENT_BY_ID[selEvent.id];
+  const det = $('#raceDetail');
+  if(det) det.innerHTML =
+    '<div class="dlTitle">'+ev.name+'</div>'+
+    '<div class="dlText">'+ev.desc+'</div>'+
+    '<div class="dlMeta"><span>'+ev.rival+'</span><span>'+CAR_BY_ID[ev.rivalCar].name+'</span>'+
+    '<span class="grn">'+fmt(ev.reward)+' ₡</span></div>';
+
+  wrap.querySelectorAll('.raceRow').forEach(node=>{
+    node.onclick = ()=>{
+      const id = node.dataset.ev;
+      if(!isUnlocked(EVENT_BY_ID[id])){ msgToast('ЗАКРЫТО · ПРОЙДИ ПРЕДЫДУЩИЙ'); return; }
+      selEvent = EVENT_BY_ID[id];
+      renderCareer();
+    };
+  });
+  $('#careerCash').textContent = fmt(store.d.cash);
+  const go = $('#btnRace');
+  if(go) go.textContent = store.d.won[selEvent.id] ? 'ПОВТОРИТЬ · ' + selEvent.name : 'НА СТАРТ · ' + selEvent.name;
+}
+
+/* ---------- магазин ---------- */
+let dealerBrand = 'all', dealerSel = null;
+
+function renderDealer(){
+  const row = $('#brandRow');
+  if(row){
+    let h = '<div class="brandChip'+(dealerBrand==='all'?' on':'')+'" data-b="all">ВСЕ</div>';
+    BRANDS.forEach(b=>{
+      h += '<div class="brandChip'+(dealerBrand===b.id?' on':'')+'" data-b="'+b.id+'">'+
+           '<i style="background:'+b.col+'"></i>'+b.name+'</div>';
+    });
+    row.innerHTML = h;
+    row.querySelectorAll('.brandChip').forEach(n=>{
+      n.onclick = ()=>{ dealerBrand = n.dataset.b; renderDealer(); };
+    });
+  }
+  const list = $('#dealerList');
+  if(!list) return;
+  if(!dealerSel) dealerSel = store.d.sel;
+  const items = CARS.filter(c=>dealerBrand==='all' || c.brand===dealerBrand)
+                    .slice().sort((a,b)=>a.price-b.price);
+  list.innerHTML = items.map(c=>{
+    const own = !!store.d.own[c.id];
+    const locked = carLocked(c);
+    const st = stats(c.id);
+    const b = brandOf(c.brand);
+    const sel = dealerSel === c.id;
+    return '<div class="carCard'+(sel?' sel':'')+(own?' own':'')+(locked?' lck':'')+'" data-c="'+c.id+'">'+
+      '<div class="ccTop">'+
+        '<div class="ccSw" style="background:linear-gradient(165deg,'+c.css+' 0%,'+c.css+'99 45%,#0a0f18 100%)"></div>'+
+        '<div class="ccName"><div>'+b.name+' <b>'+c.name+'</b></div><div class="ccSub">'+c.eng+'</div></div>'+
+        (own ? '<div class="ccBadge">В ГАРАЖЕ</div>' : locked ? '<div class="ccBadge lock">ЗАКРЫТО</div>'
+             : '<div class="ccPrice">'+fmt(c.price)+' ₡</div>')+
+      '</div>'+
+      '<div class="ccBars">'+
+        '<div class="ccBar"><span>РАЗГОН</span><i><em style="width:'+clamp((st.a0/16.5)*100,6,100)+'%"></em></i></div>'+
+        '<div class="ccBar"><span>МАКС</span><i><em class="o" style="width:'+clamp((st.vmax*3.6/370)*100,6,100)+'%"></em></i></div>'+
+      '</div>'+
+      '<div class="ccTag">'+c.tag+' · T'+c.tier+'</div>'+
+    '</div>';
+  }).join('');
+
+  list.querySelectorAll('.carCard').forEach(n=>{
+    n.onclick = ()=>{ dealerSel = n.dataset.c; enterShowroom(dealerSel); renderDealer(); };
+  });
+
+  const c = CAR_BY_ID[dealerSel] || CARS[0];
+  const btn = $('#btnBuy');
+  const own = !!store.d.own[c.id], locked = carLocked(c);
+  if(btn){
+    btn.textContent = own ? 'ВЫБРАТЬ ЭТУ МАШИНУ' : locked ? 'ОТКРОЕТСЯ ПО СЮЖЕТУ' : 'КУПИТЬ · ' + fmt(c.price) + ' ₡';
+    btn.classList.toggle('lock', locked);
+    btn.classList.toggle('grey', own && store.d.sel === c.id);
+  }
+  $('#dealerCash').textContent = fmt(store.d.cash);
+}
+
+function buySelected(){
+  const c = CAR_BY_ID[dealerSel];
+  if(!c) return;
+  if(store.d.own[c.id]){
+    store.d.sel = c.id; store.save(); Snd.blip(620,.1,.06);
+    msgToast('ВЫБРАНО · ' + c.name); renderDealer(); renderMenu(); return;
+  }
+  if(carLocked(c)){ msgToast('ОТКРОЕТСЯ ПО СЮЖЕТУ'); return; }
+  if(store.d.cash < c.price){ msgToast('НЕ ХВАТАЕТ ' + fmt(c.price - store.d.cash) + ' ₡'); return; }
+  store.d.cash -= c.price;
+  store.d.own[c.id] = true;
+  store.d.sel = c.id;
+  store.d.upg[c.id] = { e:0, t:0, n:0 };
+  store.save(); Snd.cash(); msgToast('КУПЛЕНО · ' + c.name);
+  renderDealer(); renderMenu();
+}
+
+/* ---------- гараж ---------- */
 function renderGarage(){
   $('#cashV').textContent = fmt(store.d.cash);
-  const cw = $('#carsWrap');
-  cw.innerHTML = '';
-  CARS.forEach(c=>{
-    const own = !!store.d.own[c.id];
-    const active = store.d.sel===c.id;
+  const list = $('#garageList');
+  if(!list) return;
+  const owned = CARS.filter(c=>store.d.own[c.id]);
+  list.innerHTML = owned.map(c=>{
+    const sel = store.d.sel === c.id;
     const st = stats(c.id);
-    const d = document.createElement('div');
-    d.className = 'card';
-    if(active) d.style.borderColor = 'rgba(92,255,157,.55)';
-    d.innerHTML =
-      '<div class="carLine">'+
-        '<div class="swatch" style="background:linear-gradient(160deg,'+c.css+',#0a0f18)"></div>'+
-        '<div style="flex:1"><div class="carName">'+c.name+'</div><div class="carSub">'+c.tag+'</div></div>'+
-        '<div style="text-align:right;font-size:12px;font-weight:900;'+(own?'color:#5cff9d':'color:#ffd166')+'">'+
-          (own ? (active?'АКТИВНА':'ВЫБРАТЬ') : fmt(c.price)+' ₡')+
-        '</div>'+
+    const b = brandOf(c.brand);
+    const u = store.d.upg[c.id] || {e:0,t:0,n:0};
+    const lv = u.e + u.t + u.n;
+    return '<div class="carCard'+(sel?' sel':'')+'" data-c="'+c.id+'">'+
+      '<div class="ccTop">'+
+        '<div class="ccSw" style="background:linear-gradient(165deg,'+c.css+' 0%,'+c.css+'99 45%,#0a0f18 100%)"></div>'+
+        '<div class="ccName"><div>'+b.name+' <b>'+c.name+'</b></div><div class="ccSub">'+c.eng+'</div></div>'+
+        '<div class="ccBadge'+(sel?'':' lock')+'">'+(sel?'АКТИВНА':'ВЫБРАТЬ')+'</div>'+
       '</div>'+
-      '<div class="stat"><span>ТЯГА</span><div class="bar"><i style="width:'+clamp((st.a0/15)*100,8,100)+'%"></i></div></div>'+
-      '<div class="stat"><span>МАКС</span><div class="bar o"><i style="width:'+clamp((st.vmax*3.6/310)*100,8,100)+'%"></i></div></div>';
-    d.onclick = ()=>{
-      if(own){ store.d.sel = c.id; store.save(); renderGarage(); enterShowroom(); }
-      else if(store.d.cash >= c.price){
-        store.d.cash -= c.price; store.d.own[c.id]=true; store.d.sel=c.id;
-        store.d.upg[c.id] = {e:0,t:0,n:0};
-        store.save(); renderGarage(); enterShowroom(); Snd.cash();
-      } else {
-        msgToast('НЕ ХВАТАЕТ '+fmt(c.price-store.d.cash)+' ₡');
-      }
+      '<div class="ccBars">'+
+        '<div class="ccBar"><span>РАЗГОН</span><i><em style="width:'+clamp((st.a0/16.5)*100,6,100)+'%"></em></i></div>'+
+        '<div class="ccBar"><span>МАКС</span><i><em class="o" style="width:'+clamp((st.vmax*3.6/370)*100,6,100)+'%"></em></i></div>'+
+      '</div>'+
+      '<div class="ccTag">ТЮНИНГ '+lv+'/'+(MAXLVL.e+MAXLVL.t+MAXLVL.n)+'</div>'+
+    '</div>';
+  }).join('');
+
+  list.querySelectorAll('.carCard').forEach(n=>{
+    n.onclick = ()=>{
+      store.d.sel = n.dataset.c; store.save();
+      enterShowroom(store.d.sel); renderGarage();
     };
-    cw.appendChild(d);
   });
 
-  const b = $('#garageBody');
+  const car = carById(store.d.sel);
   const u = store.d.upg[store.d.sel] || {e:0,t:0,n:0};
   store.d.upg[store.d.sel] = u;
-  let html = '<div class="card"><div class="lbl" style="font-size:9px;letter-spacing:.18em;color:#7d90ad;font-weight:800;margin-bottom:6px">ТЮНИНГ · '+carById(store.d.sel).name+'</div>';
+  const tw = $('#tuneWrap');
+  if(!tw) return;
+  let html = '<div class="card"><div class="cardHead">ТЮНИНГ · '+car.name+'</div>';
   ['e','t','n'].forEach(k=>{
-    const lvl = u[k], max = MAXLVL[k], cost = lvl<max ? UPGR[k].cost[lvl] : 0;
-    html += '<div class="row"><div class="upg'+(lvl>=max?' lock':'')+'" data-k="'+k+'">'+
-      '<span>'+UPGR[k].name+' <span style="color:#5cff9d">Lv.'+lvl+'</span></span>'+
-      '<b>'+(lvl>=max?'MAX':fmt(cost)+' ₡')+'</b></div></div>';
+    const lvl = u[k], max = MAXLVL[k], cost = lvl < max ? UPGR[k].cost[lvl] : 0;
+    const pips = Array.from({length:max},(_,i)=>'<i class="'+(i<lvl?'on':'')+'"></i>').join('');
+    html += '<div class="upgRow'+(lvl>=max?' max':'')+'" data-k="'+k+'">'+
+      '<div class="upgIcon">'+UPGR[k].icon+'</div>'+
+      '<div class="upgBody"><div class="upgName">'+UPGR[k].name+' <span>Lv.'+lvl+'</span></div>'+
+      '<div class="pips">'+pips+'</div></div>'+
+      '<div class="upgPrice">'+(lvl>=max ? 'MAX' : fmt(cost)+' ₡')+'</div></div>';
   });
   html += '</div>';
-
-  html += '<div class="card"><div class="lbl" style="font-size:9px;letter-spacing:.18em;color:#7d90ad;font-weight:800;margin-bottom:4px">ЗАЕЗДЫ</div>';
-  EVENTS.forEach(e=>{
-    const unlocked = !e.need || store.d.won[e.need];
-    const sel = selEvent.id===e.id;
-    html += '<div class="evt'+(sel?' sel':'')+(unlocked?'':' lock')+'" data-ev="'+e.id+'">'+
-      '<div class="n">'+e.name+'</div>'+
-      (store.d.won[e.id]?'<span class="tag">ПРОЙДЕН</span>':'')+
-      '<div class="r">'+fmt(e.reward)+' ₡</div></div>';
-  });
-  html += '</div>';
-  b.innerHTML = html;
-
-  b.querySelectorAll('.upg').forEach(node=>{
+  tw.innerHTML = html;
+  tw.querySelectorAll('.upgRow').forEach(node=>{
     node.onclick = ()=>{
       const k = node.dataset.k, lvl = u[k], max = MAXLVL[k];
-      if(lvl>=max) return;
+      if(lvl >= max) return;
       const cost = UPGR[k].cost[lvl];
       if(store.d.cash < cost){ msgToast('МАЛО ДЕНЕГ'); return; }
-      store.d.cash -= cost; u[k] = lvl+1; store.save(); renderGarage(); Snd.cash();
+      store.d.cash -= cost; u[k] = lvl + 1; store.save();
+      renderGarage(); Snd.cash();
     };
   });
-  b.querySelectorAll('.evt').forEach(node=>{
-    node.onclick = ()=>{
-      const e = EVENTS.find(x=>x.id===node.dataset.ev);
-      if(e.need && !store.d.won[e.need]){ msgToast('СНАЧАЛА ПРОЙДИ ПРЕДЫДУЩИЙ'); return; }
-      selEvent = e; renderGarage();
-    };
-  });
-  $('#btnRace').textContent = 'ЗАЕЗД · ' + selEvent.name;
 }
 
+/* ---------- диалоги сюжета ---------- */
+let dlgLines = [], dlgIdx = 0, dlgDone = null, dlgAfter = null;
+function playDialog(lines, after){
+  if(!lines || !lines.length){ if(after) after(); return; }
+  dlgLines = lines; dlgIdx = 0; dlgDone = after; dlgAfter = null;
+  const box = $('#scDialog');
+  box.classList.remove('hide');
+  showDlgLine();
+}
+function showDlgLine(){
+  const line = dlgLines[dlgIdx] || '';
+  const m = line.match(/^([^:]+):\s*(.*)$/);
+  $('#dlgWho').textContent = m ? m[1] : 'ГОНКА';
+  $('#dlgText').textContent = m ? m[2] : line;
+  $('#dlgNext').textContent = dlgIdx >= dlgLines.length - 1 ? 'ПОЕХАЛИ' : 'ДАЛЬШЕ';
+}
+function dlgNext(){
+  dlgIdx++;
+  if(dlgIdx < dlgLines.length){ showDlgLine(); Snd.blip(520,.05,.04); return; }
+  $('#scDialog').classList.add('hide');
+  const cb = dlgDone; dlgDone = null;
+  if(cb) cb();
+}
+
+/* ---------- тосты ---------- */
 let toastT = 0;
 function msgToast(t){
+  if(!el.msg) return;
   el.msg.textContent = t; el.msg.className = 'on info';
   clearTimeout(toastT);
-  toastT = setTimeout(()=>el.msg.classList.remove('on'), 1400);
+  toastT = setTimeout(()=>el.msg.classList.remove('on'), 1500);
 }
-
 
 /* ================= ввод ================= */
 function hold(node, on, off){
@@ -2150,26 +2710,54 @@ document.addEventListener('keydown', e=>{
 function toggleSound(){
   store.d.sound = !store.d.sound; store.save();
   const ic = store.d.sound ? '🔊' : '🔇';
-  $('#muteBtn').textContent = ic; $('#muteBtn2').textContent = ic;
+  if($('#muteBtn')) $('#muteBtn').textContent = ic;
+  if($('#muteBtn2')) $('#muteBtn2').textContent = ic;
   Snd.setEnabled(store.d.sound);
   if(!store.d.sound) Snd.engine(0,false);
 }
-$('#muteBtn').addEventListener('pointerdown', e=>{ e.stopPropagation(); toggleSound(); });
-$('#muteBtn2').addEventListener('pointerdown', e=>{ e.stopPropagation(); toggleSound(); });
-if(!store.d.sound){ $('#muteBtn').textContent='🔇'; $('#muteBtn2').textContent='🔇'; }
+[['#muteBtn'],['#muteBtn2']].forEach(([sel])=>{
+  const n = $(sel); if(n) n.addEventListener('pointerdown', e=>{ e.stopPropagation(); e.preventDefault(); toggleSound(); }, {passive:false});
+});
+if(!store.d.sound){ if($('#muteBtn')) $('#muteBtn').textContent='🔇'; if($('#muteBtn2')) $('#muteBtn2').textContent='🔇'; }
 
-$('#btnStart').addEventListener('pointerdown', e=>{
-  e.preventDefault(); Snd.init(); showScreen('#scGarage'); renderGarage(); enterShowroom();
-});
-$('#btnRace').addEventListener('pointerdown', e=>{
-  e.preventDefault(); startRace(selEvent); refreshNitro();
-});
-$('#btnAgain').addEventListener('pointerdown', e=>{
-  e.preventDefault(); startRace(curEvent); refreshNitro();
-});
-$('#btnGarage').addEventListener('pointerdown', e=>{
-  e.preventDefault(); showScreen('#scGarage'); renderGarage(); enterShowroom();
-});
+/* ---------- навигация ---------- */
+function goMenu(){
+  Snd.init();
+  showScreen('#scMenu'); renderMenu(); enterShowroom(store.d.sel);
+}
+function goCareer(advance){
+  Snd.init();
+  if(advance){ const ne = nextEvent(); if(ne) selEvent = ne; }
+  showScreen('#scCareer'); renderCareer(); enterShowroom(store.d.sel);
+}
+function goDealer(){
+  Snd.init(); dealerSel = dealerSel || store.d.sel;
+  showScreen('#scDealer'); renderDealer(); enterShowroom(dealerSel);
+}
+function goGarage(){
+  Snd.init();
+  showScreen('#scGarage'); renderGarage(); enterShowroom(store.d.sel);
+}
+
+function bindTap(id, fn){
+  const n = $(id); if(!n) return;
+  n.addEventListener('pointerdown', e=>{ e.preventDefault(); e.stopPropagation(); Snd.init(); Snd.resume(); fn(); }, {passive:false});
+}
+bindTap('#btnCareer',     ()=>goCareer(true));
+bindTap('#btnDealer',     ()=>goDealer());
+bindTap('#btnGarageMenu', ()=>goGarage());
+bindTap('#careerBack',    ()=>goMenu());
+bindTap('#dealerBack',    ()=>goMenu());
+bindTap('#garageBack',    ()=>goMenu());
+bindTap('#btnBuy',        ()=>buySelected());
+bindTap('#dlgNext',       ()=>dlgNext());
+bindTap('#btnGo',         ()=>goCareer(false));
+bindTap('#btnRace',       ()=>{ const ev = selEvent; Snd.init(); Snd.resume(); playDialog(ev.before, ()=>{ startRace(ev); refreshNitro(); }); });
+bindTap('#btnAgain',      ()=>{ startRace(curEvent); refreshNitro(); });
+bindTap('#btnGarage',     ()=>goCareer(false));
+
+/* первый жест снимает блокировку WebAudio в iOS */
+document.addEventListener('pointerdown', ()=>{ try{ Snd.init(); Snd.resume(); }catch(e){} }, {passive:true});
 
 
 /* переключение ракурса камеры */
@@ -2241,11 +2829,11 @@ function render3D(dt){
 
   /* ---------- шоурум ---------- */
   if(showroom.visible){
-    const a = Math.sin(clock3D*0.20)*0.55 + 0.75;
-    const rad = 9.1;
+    const a = Math.sin(clock3D*0.20)*0.28 + 0.86;
+    const rad = 10.6;
     camera.position.set(Math.sin(a)*rad, 2.05, Math.cos(a)*rad);
-    camera.lookAt(-2.30, 0.78, 0);
-    camera.fov = 33; camera.updateProjectionMatrix();
+    camera.lookAt(-2.55, 0.70, 0);
+    camera.fov = 34; camera.updateProjectionMatrix();
     scene.fog.far = 70;
     const sc = shopCarRef || shopCarRef;
     if(sc) sc.rotation.y = Math.sin(clock3D*0.3)*0.04;
@@ -2398,11 +2986,48 @@ function loop(now){
 
 /* ================= старт ================= */
 window.__R = R; window.__step = updateRace; window.__hudStep = updateHUD;
+window.__store = store;
+window.__api = { makeCar, stats, CARS, EVENTS, BRANDS, enterShowroom, startRace };
 window.__dbg = { scene, camera, renderer, showroom, trackGroup, get playerCar(){return playerCar;}, get shopCarRef(){return shopCarRef;}, get flames(){return [flameA,flameB];} };
-showScreen('#scMenu');
-renderGarage();
-enterShowroom();
 requestAnimationFrame(loop);
+bootSeq();
+
+function bootSeq(){
+  const fill = $('#loadFill'), pct = $('#loadPct'), stepN = $('#loadStep');
+  const tip = $('#loadTip');
+  if(tip) tip.textContent = LOAD_TIPS[Math.floor(Math.random()*LOAD_TIPS.length)];
+  let p = 0;
+  const setP = v=>{ p = v; if(fill) fill.style.width = v.toFixed(1)+'%'; if(pct) pct.textContent = Math.round(v)+'%'; };
+  const steps = [
+    { to:22,  txt:'СБОРКА СЦЕНЫ',      fn(){ renderer.render(scene, camera); } },
+    { to:44,  txt:'МАШИНЫ И ШОУРУМ',   fn(){ enterShowroom(store.d.sel); renderer.render(scene, camera); } },
+    { to:68,  txt:'ЗВУК ДВИГАТЕЛЯ',    fn(){ try{ Snd.init(); }catch(e){} } },
+    { to:90,  txt:'КАТАЛОГ И СЮЖЕТ',   fn(){ renderMenu(); renderGarage(); renderDealer(); renderCareer(); } },
+    { to:100, txt:'ГОТОВО',            fn(){} }
+  ];
+  let i = 0;
+  function next(){
+    if(i >= steps.length){ finish(); return; }
+    const st = steps[i++];
+    try{ st.fn(); }catch(e){ console.warn('boot', e); }
+    if(stepN) stepN.textContent = st.txt;
+    const from = p, t0 = performance.now(), dur = 340;
+    (function anim(){
+      const k = Math.min(1, (performance.now()-t0)/dur);
+      const e = k*k*(3-2*k);
+      setP(from + (st.to-from)*(0.3+0.7*e));
+      if(k < 1) requestAnimationFrame(anim); else next();
+    })();
+  }
+  function finish(){
+    setTimeout(()=>{
+      const l = $('#scLoad'); if(l) l.classList.add('hide');
+      showScreen('#scMenu'); renderMenu(); enterShowroom(store.d.sel);
+      window.__booted = true;
+    }, 240);
+  }
+  next();
+}
 
 </script>
 
