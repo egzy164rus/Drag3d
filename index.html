@@ -1593,8 +1593,13 @@ function endRace(){
 
 
 /* ================= звук ================= */
+/* Двигатель: физическая модель — импульсы сгорания в резонаторах выхлопа.
+   Петли рендерятся офлайн (OfflineAudioContext) по оборотам × нагрузке и кроссфейдятся. */
 const Snd = {
-  ac:null, ok:false, master:null, eng:null, whistle:null, tire:null, wind:null, noise:null, _ph:0,
+  ac:null, ok:false, master:null, noise:null,
+  engGain:null, engLP:null, srcs:[], loops:null, ready:false, building:false,
+  bands:[900, 1450, 2300, 3600, 5400, 7400],
+  whistle:null, tire:null, wind:null, _ph:0,
 
   init(){
     if(this.ac) return;
@@ -1603,109 +1608,210 @@ const Snd = {
       if(!AC) return;
       const ac = this.ac = new AC();
 
-      /* мастер: громкость + компрессор (без клиппинга) */
       const master = this.master = ac.createGain();
-      master.gain.value = store.d.sound ? 0.85 : 0;
+      master.gain.value = store.d.sound ? 0.78 : 0;
       const comp = ac.createDynamicsCompressor();
-      comp.threshold.value = -16; comp.knee.value = 20; comp.ratio.value = 4;
-      comp.attack.value = 0.005; comp.release.value = 0.25;
-      master.connect(comp); comp.connect(ac.destination);
+      comp.threshold.value = -16; comp.knee.value = 16; comp.ratio.value = 3;
+      comp.attack.value = 0.006; comp.release.value = 0.25;
+      const lim = ac.createDynamicsCompressor();          /* страховка от клиппинга */
+      lim.threshold.value = -6; lim.knee.value = 0; lim.ratio.value = 20;
+      lim.attack.value = 0.002; lim.release.value = 0.08;
+      master.connect(comp); comp.connect(lim); lim.connect(ac.destination);
 
-      /* буфер белого шума */
+      /* белый шум */
       const len = Math.floor(ac.sampleRate*2);
       const buf = ac.createBuffer(1, len, ac.sampleRate), dd = buf.getChannelData(0);
       for(let i=0;i<len;i++) dd[i] = Math.random()*2-1;
       this.noise = buf;
 
-      /* ---------- выхлоп ---------- */
-      const g = this.eng = {};
-      const shaper = g.shaper = ac.createWaveShaper();
-      const curve = new Float32Array(2048);
-      for(let i=0;i<2048;i++){ const x = i/1024-1; curve[i] = Math.tanh(x*2.7)*0.82; }
-      shaper.curve = curve; shaper.oversample = '4x';
+      /* шина двигателя */
+      const eg = this.engGain = ac.createGain(); eg.gain.value = 0;
+      const lp = this.engLP = ac.createBiquadFilter(); lp.type='lowpass';
+      lp.frequency.value = 4200; lp.Q.value = 0.6;
+      eg.connect(lp); lp.connect(master);
 
-      const hp   = g.hp   = ac.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=70;
-      const body = g.body = ac.createBiquadFilter(); body.type='peaking'; body.frequency.value=185; body.Q.value=1.1; body.gain.value=7;
-      const lp   = g.lp   = ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1100; lp.Q.value=1.4;
-      const mix  = g.mix  = ac.createGain(); mix.gain.value = 0;
-
-      g.osc = [];
-      const addOsc = (type, det, gain, mul) => {
-        const o = ac.createOscillator(); o.type = type; o.detune.value = det;
-        const gg = ac.createGain(); gg.gain.value = gain;
-        o.connect(gg); gg.connect(shaper); o.start();
-        g.osc.push({o, mul});
-      };
-      addOsc('sawtooth',   0, 0.50, 1);      /* основной тон */
-      addOsc('sawtooth',  13, 0.32, 1.012);  /* «хор» — биения */
-      addOsc('sawtooth', -19, 0.30, 0.996);
-      addOsc('square',     0, 0.17, 0.5);    /* суб-низ */
-
-      /* шум выхлопа (горловой призвук) */
-      const ns = g.ns = ac.createBufferSource(); ns.buffer = buf; ns.loop = true;
-      const nbp = g.nbp = ac.createBiquadFilter(); nbp.type='bandpass'; nbp.frequency.value=1300; nbp.Q.value=1.5;
-      const ng  = g.ng  = ac.createGain(); ng.gain.value = 0.45;
-      ns.connect(nbp); nbp.connect(ng); ng.connect(shaper); ns.start();
-
-      shaper.connect(hp); hp.connect(body); body.connect(lp); lp.connect(mix); mix.connect(master);
-
-      /* ---------- турбина (нитро) ---------- */
+      /* турбина */
       const wo = ac.createOscillator(); wo.type='sine'; wo.frequency.value=2400;
-      const wg = ac.createGain(); wg.gain.value = 0;
+      const wg = ac.createGain(); wg.gain.value=0;
       wo.connect(wg); wg.connect(master); wo.start();
       this.whistle = {o:wo, g:wg};
 
-      /* ---------- визг шин ---------- */
+      /* шины */
       const ts = ac.createBufferSource(); ts.buffer = buf; ts.loop = true;
       const tbp = ac.createBiquadFilter(); tbp.type='bandpass'; tbp.frequency.value=2100; tbp.Q.value=7;
-      const tg = ac.createGain(); tg.gain.value = 0;
+      const tg = ac.createGain(); tg.gain.value=0;
       ts.connect(tbp); tbp.connect(tg); tg.connect(master); ts.start();
       this.tire = {g:tg, f:tbp};
 
-      /* ---------- ветер ---------- */
+      /* ветер */
       const ws = ac.createBufferSource(); ws.buffer = buf; ws.loop = true;
       const wlp = ac.createBiquadFilter(); wlp.type='lowpass'; wlp.frequency.value=560; wlp.Q.value=0.7;
-      const wgn = ac.createGain(); wgn.gain.value = 0;
+      const wgn = ac.createGain(); wgn.gain.value=0;
       ws.connect(wlp); wlp.connect(wgn); wgn.connect(master); ws.start();
       this.wind = {g:wgn, f:wlp};
 
       this.ok = true;
+      this._buildLoops();          /* рендер петель в фоне */
     }catch(e){ this.ok = false; }
   },
 
   resume(){ if(this.ac && this.ac.state === 'suspended') this.ac.resume(); },
-  setEnabled(on){ if(this.master) this.master.gain.setTargetAtTime(on ? 0.85 : 0, this.ac.currentTime, 0.04); },
+  setEnabled(on){ if(this.master) this.master.gain.setTargetAtTime(on ? 0.78 : 0, this.ac.currentTime, 0.04); },
 
-  /* ---------- живой звук двигателя ---------- */
+  /* ---------- импульс сгорания одного цилиндра ---------- */
+  _pulseBuffer(ctx, f, cycles, load, sr){
+    const period = 1/f;
+    const len = Math.max(64, Math.round(cycles*period*sr));
+    const buf = ctx.createBuffer(1, len, sr);
+    const d = buf.getChannelData(0);
+
+    /* резкий фронт давления (широкий спектр) + низкий «боч» коллектора + шум сгорания */
+    const fastA = 0.00028;
+    const fastD = 0.0016 + 0.0012*(1-load);
+    const boomD = 0.0075 + 0.005*(1-load);
+
+    for(let c=0;c<cycles;c++){
+      const cyl = c % 4;
+      const amp = 0.78 + 0.34*Math.random() + (cyl===0?0.10:0) + (cyl===3?-0.07:0);
+      const i0 = Math.round((c*period + (Math.random()-0.5)*0.0006)*sr);
+      const n = Math.ceil(0.07*sr);
+      for(let k=0;k<n;k++){
+        const idx = i0+k; if(idx >= len) break;
+        const t = k/sr;
+        const fast = Math.exp(-t/fastD) * (1 - Math.exp(-t/fastA));
+        const boom = Math.exp(-t/boomD) * (1 - Math.exp(-t/0.0013));
+        const nz   = (Math.random()*2-1) * Math.exp(-t/0.0045) * (0.25+0.75*load);
+        d[idx] += amp*(fast + 0.30*boom + 0.38*nz);
+        if(cyl % 2 === 0){                       /* клапанный щелчок (распредвал) */
+          d[idx] += (Math.random()*2-1)*0.085*Math.exp(-t/0.0006);
+        }
+      }
+    }
+    /* DC → 0, мягкое ограничение, нормировка */
+    let mean = 0; for(let i=0;i<len;i++) mean += d[i]; mean /= len;
+    let peak = 0;
+    for(let i=0;i<len;i++){ d[i] = Math.tanh((d[i]-mean)*1.15); const a=Math.abs(d[i]); if(a>peak) peak=a; }
+    const g = 0.85/(peak||1);
+    for(let i=0;i<len;i++) d[i] *= g;
+    return buf;
+  },
+
+  /* ---------- рендер петель: 5 полос × 2 нагрузки ---------- */
+  _buildLoops(){
+    if(this.building || this.ready || !this.ok) return;
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if(!OAC) return;
+    this.building = true;
+    const sr = this.ac.sampleRate;
+    const B = this.bands;
+    const buckets = B.map(()=>[null,null]);
+    let done = 0;
+    const total = B.length*2;
+
+    B.forEach((bandRpm, bi)=>{
+      [0,1].forEach(li=>{
+        const load = li ? 1 : 0.18;
+        const f = bandRpm/60*2;                    /* вспышки 4 цилиндра */
+        const cycles = Math.max(4, Math.round(0.62*f));
+        const dur = cycles/f;                      /* целое число циклов → шов не слышен */
+        const ctx = new OAC(1, Math.ceil(dur*sr), sr);
+
+        const src = ctx.createBufferSource();
+        src.buffer = this._pulseBuffer(ctx, f, cycles, load, sr);
+
+        /* резонаторы выпускной системы + корпуса */
+        const mk = (type, freq, q, gain) => {
+          const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = freq;
+          if(q != null) b.Q.value = q; if(gain != null) b.gain.value = gain; return b;
+        };
+        const p1 = mk('peaking', 165, 1.4, 5);
+        const p2 = mk('peaking', 420, 1.2, 7);
+        const p3 = mk('peaking', 980, 1.0, 6.5);
+        const p4 = mk('peaking', 2100, 0.9, 5);
+        const shelf = mk('highshelf', 1300, null, 8);
+        const hp = mk('highpass', 125, 0.7);
+        const lp = mk('lowpass', 4200 + bandRpm*0.35 + 3000*load, 0.65);
+
+        /* впуск: широкополосный шум с резонансом */
+        const nz = ctx.createBufferSource(); nz.buffer = this.noise; nz.loop = true;
+        const nb = mk('bandpass', 850 + bandRpm*0.13, 0.85);
+        const nres = mk('peaking', 1500 + bandRpm*0.1, 1.4, 6);
+        const ng = ctx.createGain(); ng.gain.value = 0.03 + 0.15*load;
+
+        const out = ctx.createGain(); out.gain.value = 0.9;
+        src.connect(p1); p1.connect(p2); p2.connect(p3); p3.connect(p4); p4.connect(shelf);
+        shelf.connect(hp); hp.connect(lp); lp.connect(out);
+        nz.connect(nb); nb.connect(nres); nres.connect(ng); ng.connect(out);
+        out.connect(ctx.destination);
+        src.start(0); nz.start(0);
+
+        ctx.startRendering().then(buf=>{
+          buckets[bi][li] = buf;
+          if(++done === total){ this.loops = buckets; this.ready = true; this._startSources(); }
+        }).catch(()=>{ this.building = false; });
+      });
+    });
+  },
+
+  _startSources(){
+    if(!this.loops || !this.engGain) return;
+    const ac = this.ac;
+    this.srcs = [];
+    this.loops.forEach((pair, bi)=>{
+      pair.forEach((buf, li)=>{
+        if(!buf) return;
+        const s = ac.createBufferSource(); s.buffer = buf; s.loop = true;
+        const g = ac.createGain(); g.gain.value = 0;
+        s.connect(g); g.connect(this.engGain);
+        s.start(0);
+        this.srcs.push({s, g, band: bi, load: li});
+      });
+    });
+  },
+
+  /* ---------- живой двигатель ---------- */
   engine(rpm, on, st){
     if(!this.ok) return;
     this.resume();
-    const ac = this.ac, t = ac.currentTime, g = this.eng;
+    const ac = this.ac, t = ac.currentTime, s = st || {};
     const mute = !store.d.sound;
     const r = clamp(rpm || 0, 0, 1);
-    const s = st || {};
-    const throttle = on ? 1 : 0;
+    const revs = 900 + r*7000;
+    const load = on ? 1 : 0.16;
+    const cut = s.cut ? 0.3 : 1;
 
-    const revs = 900 + r*7100;              /* об/мин */
-    const f = revs/60*2;                    /* вспышки: 4 цилиндра */
-    for(let i=0;i<g.osc.length;i++) g.osc[i].o.frequency.setTargetAtTime(f*g.osc[i].mul, t, 0.035);
-
-    g.lp.frequency.setTargetAtTime(680 + r*3200 + throttle*900, t, 0.05);
-    g.nbp.frequency.setTargetAtTime(900 + r*2600, t, 0.06);
-    g.ng.gain.setTargetAtTime(0.26 + r*0.42, t, 0.08);
-
-    /* отсечка — стрекот */
+    /* отсечка — гейт */
     let gate = 1;
-    if(s.lim){
-      this._ph += 0.2;
-      gate = (Math.sin(this._ph*2*Math.PI) > 0) ? 1 : 0.1;
+    if(s.lim){ this._ph += 0.2; gate = (Math.sin(this._ph*2*Math.PI) > 0) ? 1 : 0.18; }
+
+    const vol = mute ? 0 : (on ? 0.26 : 0.18) * (0.72 + r*0.5) * cut * gate;
+    this.engGain.gain.setTargetAtTime(vol, t, 0.03);
+    this.engLP.frequency.setTargetAtTime(4200 + r*3200 + (on?1100:0), t, 0.06);
+
+    /* кроссфейд полос по оборотам и нагрузке */
+    if(this.ready && this.srcs.length){
+      const B = this.bands;
+      let i = 0; while(i < B.length-1 && revs > B[i+1]) i++;
+      const lo = B[i], hi = B[Math.min(i+1, B.length-1)];
+      const k = hi > lo ? clamp((revs-lo)/(hi-lo), 0, 1) : 0;
+      const lw = [1-k, k];
+      const loadMix = clamp((load - 0.18)/0.82, 0, 1);
+      for(const x of this.srcs){
+        const w = (x.band === i) ? lw[0] : (x.band === i+1 ? lw[1] : 0);
+        const lf = (x.load === 1) ? loadMix : (1-loadMix);
+        x.g.gain.setTargetAtTime(w*lf, t, 0.05);
+        x.s.playbackRate.setTargetAtTime(clamp(revs/B[x.band], 0.6, 1.6), t, 0.05);
+      }
     }
-    const vol = mute ? 0 : (on ? 0.155 : 0.08) * (0.72 + r*0.55) * gate;
-    g.mix.gain.setTargetAtTime(vol, t, 0.05);
+
+    /* сброс газа на переключении — редкие хлопки в выхлоп */
+    if(s.cut && !mute && Math.random() < 0.10){
+      this._burst({f:700 + Math.random()*500, q:0.9, dur:0.09, gain:0.10, f2:280});
+    }
 
     /* нитро */
     const boost = s.boost || 0;
-    this.whistle.g.gain.setTargetAtTime(mute ? 0 : boost*0.055, t, 0.12);
+    this.whistle.g.gain.setTargetAtTime(mute ? 0 : boost*0.05, t, 0.12);
     this.whistle.o.frequency.setTargetAtTime(1900 + r*1600 + boost*1000, t, 0.2);
 
     /* пробуксовка */
@@ -1715,7 +1821,7 @@ const Snd = {
 
     /* ветер */
     const sp = clamp(s.spd || 0, 0, 1);
-    this.wind.g.gain.setTargetAtTime(mute ? 0 : sp*sp*0.06, t, 0.15);
+    this.wind.g.gain.setTargetAtTime(mute ? 0 : sp*sp*0.055, t, 0.15);
   },
 
   /* ---------- разовые звуки ---------- */
@@ -1753,7 +1859,6 @@ const Snd = {
 
   blip(freq, dur, vol){ this._tone({f:freq, dur:dur || 0.12, gain:(vol || 0.08)*1.5, type:'triangle'}); },
 
-  /* ёлка */
   tree(n){
     const f = [0, 300, 360, 430][n] || 400;
     this._tone({f:f, dur:0.13, gain:0.16, type:'square'});
@@ -1764,18 +1869,16 @@ const Snd = {
     this._tone({f:990, dur:0.22, gain:0.16, type:'square', delay:0.09});
   },
 
-  /* переключение: клац + сброс давления */
+  /* переключение: клац механизма + сброс давления */
   shift(perfect){
     this._tone({f:perfect ? 130 : 96, f2:60, dur:0.075, gain:0.15, type:'square'});
     this._burst({f:2600, type:'highpass', q:0.9, dur:perfect ? 0.19 : 0.13, gain:perfect ? 0.13 : 0.09, f2:1500});
     if(perfect) this._tone({f:1500, f2:2200, dur:0.09, gain:0.05, type:'sine', delay:0.02});
   },
-  /* выстрелы в выхлоп */
   backfire(){
     this._burst({f:850, q:0.8, dur:0.1, gain:0.22, f2:300});
     this._burst({f:600, q:0.9, dur:0.08, gain:0.14, f2:250, delay:0.07});
   },
-  /* старт с пробуксовкой */
   launch(){
     this._burst({f:1900, type:'highpass', q:0.8, dur:0.34, gain:0.12, f2:900});
     this._tone({f:240, f2:90, dur:0.22, gain:0.1, type:'sawtooth'});
@@ -2340,7 +2443,8 @@ function loop(now){
       lim: rn >= 0.965 && R.p.gear < 6,
       boost: R.p.nitroT > 0 ? 1 : 0,
       slip: spinning ? Math.max(0, 1 - (R.t - GO_T)/0.85) : 0,
-      spd: R.p.v / R.p.st.vmax
+      spd: R.p.v / R.p.st.vmax,
+      cut: R.p.shiftT > 0
     });
   } else if(R.phase==='finish'){
     Snd.engine(0.12, false, {spd:0.2});
