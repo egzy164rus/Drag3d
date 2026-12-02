@@ -485,7 +485,7 @@
 <div id="game">
   <canvas id="cv"></canvas>
 
-                                                                                      <div id="hud">
+                                                                                        <div id="hud">
     <div class="topbar">
       <div>
         <div id="track"><div id="trackFill"></div><div id="trackRival"></div></div>
@@ -9432,8 +9432,8 @@ function render3D(dt){
     else camera.clearViewOffset();
 
     const a = Math.sin(clock3D*0.16)*0.20 - 0.86;
-    const rad = 10.3;
-    camera.position.set(Math.sin(a)*rad, 2.35, Math.cos(a)*rad);
+    const rad = 9.0;
+    camera.position.set(Math.sin(a)*rad, 2.28, Math.cos(a)*rad);
     camera.lookAt(0, 0.72, 0);
     camera.fov = 34; camera.updateProjectionMatrix();
     scene.fog.far = 80;
