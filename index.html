@@ -15,9 +15,10 @@
 <title>DRAG 3D — 1/4 мили</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;}
-  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#04060b;
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#04060b;
     font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#e9eef7;}
-  #game{position:fixed;inset:0;overflow:hidden;touch-action:none;}
+  #game{position:fixed;left:var(--appL,0px);top:var(--appT,0px);
+    width:var(--appW,100vw);height:var(--appH,100vh);overflow:hidden;touch-action:none;}
   canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
 
   /* ---------- HUD (горизонтальная ориентация) ---------- */
@@ -120,7 +121,10 @@
 
   /* ---------- экраны ---------- */
   .screen{position:absolute;inset:0;display:flex;flex-direction:row;align-items:stretch;
-    padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 12px);
+    padding:calc(env(safe-area-inset-top,0px) + 10px)
+            max(14px,env(safe-area-inset-right,0px))
+            calc(env(safe-area-inset-bottom,0px) + 10px)
+            max(14px,env(safe-area-inset-left,0px));
     background:linear-gradient(100deg,rgba(5,9,16,.96) 0%,rgba(5,9,16,.90) 40%,rgba(5,9,16,.42) 62%,rgba(5,9,16,.08) 100%);
     z-index:5;overflow:hidden;}
   .screen.hide{display:none;}
@@ -189,6 +193,7 @@
   #rotate span{font-size:11px;color:#7d90ad;letter-spacing:.1em;line-height:1.7;max-width:340px;}
   @keyframes rot{0%,35%{transform:rotate(0)}65%,100%{transform:rotate(-90deg)}}
   @media (orientation: portrait){ #rotate{display:flex;} }
+  html.portrait-ok #rotate{display:none !important;}
 
   /* узкие экраны по высоте */
   @media (max-height: 380px){
@@ -321,58 +326,67 @@
     .loadLogo{font-size:34px;} .carCard{padding:6px 8px;}
   }
 
-  /* ===== меню v3: HUD сверху, кнопки снизу-слева, машина справа ===== */
-  #scMenu{display:flex;align-items:stretch;}
+  /* ===== меню v4: простая колонка снизу-слева, машина справа ===== */
+  #scMenu{display:flex;align-items:stretch;padding-right:0;}
   #scMenu.hide{display:none;}
-  .menuTop{position:absolute;left:16px;top:12px;}
-  .brandLine{display:flex;align-items:baseline;gap:6px;font-size:clamp(26px,3.4vw,40px);font-weight:900;letter-spacing:-.02em;line-height:.95;color:#eaf4ff;}
+  .menuScreen{display:flex;flex-direction:column;width:min(44vw,410px);height:100%;min-height:0;}
+  .menuTop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex:0 0 auto;}
+  .brandLine{display:flex;align-items:baseline;gap:5px;font-size:clamp(22px,3.0vw,34px);font-weight:900;
+    letter-spacing:-.02em;line-height:.95;color:#eaf4ff;}
   .brandLine i{font-style:normal;background:linear-gradient(95deg,#2bd1ff,#5cff9d);-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .brandSub{margin-top:5px;font-size:8.5px;letter-spacing:.24em;color:#6d84a3;font-weight:800;}
-  .topIcons{position:absolute;right:14px;top:12px;display:flex;gap:6px;}
-  .topIcons .iconbtn{width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:#cfe6ff;}
+  .brandSub{margin-top:4px;font-size:8px;letter-spacing:.22em;color:#6d84a3;font-weight:800;flex:0 0 auto;}
+  .topIcons{display:flex;gap:6px;flex:0 0 auto;}
+  .topIcons .iconbtn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:#cfe6ff;
+    touch-action:manipulation;}
 
-  .menuDock{position:absolute;left:16px;bottom:16px;width:min(40vw,372px);display:flex;flex-direction:column;gap:7px;}
+  .menuSpacer{flex:1;min-height:8px;}
+  .menuDock{display:flex;flex-direction:column;gap:8px;width:100%;flex:0 0 auto;padding-bottom:2px;}
+
   .statBar{display:flex;gap:6px;}
-  .statCell{flex:1;padding:6px 9px;border-radius:11px;
-    background:linear-gradient(180deg,rgba(22,33,52,.86),rgba(9,14,22,.92));
-    border:1px solid rgba(120,170,255,.16);backdrop-filter:blur(4px);}
-  .statCell span{display:block;font-size:7px;letter-spacing:.18em;color:#6d84a3;font-weight:800;}
-  .statCell b{font-size:14px;font-weight:900;color:#eaf7ff;letter-spacing:.01em;}
+  .statCell{flex:1;min-width:0;padding:5px 8px;border-radius:10px;
+    background:linear-gradient(180deg,rgba(22,33,52,.9),rgba(9,14,22,.94));
+    border:1px solid rgba(120,170,255,.16);}
+  .statCell span{display:block;font-size:6.5px;letter-spacing:.16em;color:#6d84a3;font-weight:800;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .statCell b{font-size:13px;font-weight:900;color:#eaf7ff;letter-spacing:.01em;white-space:nowrap;}
   .statCell s{text-decoration:none;font-size:9px;color:#6d84a3;}
 
-  .primaryBtn{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:15px;cursor:pointer;
-    background:linear-gradient(100deg,#14a06a 0%,#0d7d52 55%,#0a5f3e 100%);
+  .primaryBtn{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:15px;cursor:pointer;
+    min-height:56px;touch-action:manipulation;transition:transform .07s;
+    background:linear-gradient(100deg,#12a56c 0%,#0c7a51 60%,#0a5f3e 100%);
     border:1px solid rgba(120,255,190,.45);
-    box-shadow:0 10px 26px rgba(20,200,130,.22), inset 0 1px 0 rgba(255,255,255,.16);
-    transition:transform .07s;}
-  .primaryBtn:active{transform:scale(.985);}
-  .pbIcon{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 22px rgba(20,200,130,.22), inset 0 1px 0 rgba(255,255,255,.16);}
+  .primaryBtn:active{transform:scale(.985);filter:brightness(1.08);}
+  .pbIcon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
     background:rgba(4,30,20,.5);color:#c8ffe2;flex:0 0 auto;}
   .pbText{flex:1;min-width:0;}
-  .pbText b{display:block;font-size:16px;font-weight:900;letter-spacing:.06em;color:#f2fff8;}
-  .pbText span{display:block;font-size:8.5px;letter-spacing:.13em;color:#9fe8c4;font-weight:800;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;}
-  .pbArrow{font-size:20px;color:#b6ffd8;line-height:1;flex:0 0 auto;}
+  .pbText b{display:block;font-size:16px;font-weight:900;letter-spacing:.06em;color:#f2fff8;line-height:1.1;}
+  .pbText span{display:block;font-size:8px;letter-spacing:.1em;color:#a8f0cd;font-weight:800;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;}
+  .pbArrow{font-size:19px;color:#b6ffd8;line-height:1;flex:0 0 auto;}
 
   .rowBtns{display:flex;gap:7px;}
-  .tileBtn{flex:1;display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:13px;cursor:pointer;
-    background:linear-gradient(180deg,rgba(26,38,58,.92),rgba(10,16,26,.95));
-    border:1px solid rgba(120,170,255,.22);transition:transform .07s;}
-  .tileBtn:active{transform:scale(.985);}
-  .tbIcon{width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  .tileBtn{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:13px;
+    cursor:pointer;min-height:52px;touch-action:manipulation;transition:transform .07s;
+    background:linear-gradient(180deg,rgba(26,38,58,.94),rgba(10,16,26,.96));
+    border:1px solid rgba(120,170,255,.22);}
+  .tileBtn:active{transform:scale(.985);filter:brightness(1.1);}
+  .tbIcon{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;
     background:rgba(43,209,255,.12);color:#8fe6ff;flex:0 0 auto;}
-  .tbText b{display:block;font-size:11.5px;font-weight:900;letter-spacing:.06em;color:#e6f2ff;}
-  .tbText span{display:block;font-size:7.5px;letter-spacing:.1em;color:#6d84a3;font-weight:800;margin-top:1px;}
+  .tbText{min-width:0;}
+  .tbText b{display:block;font-size:11px;font-weight:900;letter-spacing:.04em;color:#e6f2ff;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .tbText span{display:block;font-size:7px;letter-spacing:.08em;color:#6d84a3;font-weight:800;margin-top:1px;}
   .free{display:none;}
 
   @media (max-width: 760px){
-    .menuDock{width:min(46vw,330px);bottom:12px;left:12px;}
+    .menuScreen{width:min(48vw,330px);}
     .brandLine{font-size:26px;}
     .statCell b{font-size:12px;}
     .pbText b{font-size:14px;}
   }
   @media (max-height: 380px){
-    .menuDock{bottom:10px;gap:5px;}
+    .menuDock{gap:5px;}
     .brandLine{font-size:24px;} .brandSub{display:none;}
     .statCell{padding:4px 7px;} .statCell b{font-size:12px;}
     .primaryBtn{padding:8px 10px;} .pbIcon{width:28px;height:28px;}
@@ -384,7 +398,7 @@
 <div id="game">
   <canvas id="cv"></canvas>
 
-                                                              <div id="hud">
+                                                                    <div id="hud">
     <div class="topbar">
       <div>
         <div id="track"><div id="trackFill"></div><div id="trackRival"></div></div>
@@ -478,14 +492,19 @@
   </div>
 
   <div class="screen hide" id="scMenu">
+    <div class="menuScreen">
     <div class="menuTop">
-      <div class="brandLine"><b>DRAG</b><i>3D</i></div>
-      <div class="brandSub">1/4 МИЛИ · 10 МАШИН · 16 ЗАЕЗДОВ</div>
-    </div>
-    <div class="topIcons"><div class="iconbtn" id="btnInstall" style="display:none"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg></div>
+      <div>
+        <div class="brandLine"><b>DRAG</b><i>3D</i></div>
+        <div class="brandSub">1/4 МИЛИ · 10 МАШИН · v4</div>
+      </div>
+      <div class="topIcons"><div class="iconbtn" id="btnInstall" style="display:none"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg></div>
       <div class="iconbtn" id="muteBtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg></div>
       <div class="iconbtn" id="btnFs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5"/><path d="M20 15v5h-5"/><path d="M15 4h5v5"/><path d="M9 20H4v-5"/></svg></div>
+      </div>
     </div>
+
+    <div class="menuSpacer"></div>
 
     <div class="menuDock">
       <div class="statBar">
@@ -516,7 +535,7 @@
       </div>
       <div id="installHintAnchor"></div>
     </div>
-    <div class="free"></div>
+    </div>
   </div>
 
   <div class="screen hide" id="scCareer">
@@ -602,7 +621,8 @@
 <div id="rotate">
   <div class="ph"></div>
   <b>ПОВЕРНИ ТЕЛЕФОН</b>
-  <span>Игра рассчитана на горизонтальный экран: слева машина, справа — трасса. В Safari включи «Поворот экрана» в Пункте управления.</span>
+  <span>Игра рассчитана на горизонтальный экран. Если поворот заблокирован — можно играть и так.</span>
+  <div class="cta" id="rotGo" style="margin-top:6px;min-width:180px">ИГРАТЬ ТАК</div>
 </div>
 
 
@@ -7773,6 +7793,7 @@ const MODEL_DEFS = {
 };
 
 const _modelTpl = {};      /* id -> готовая группа-шаблон */
+const _modelUse = {};      /* id -> сколько клонов сейчас на сцене */
 const _modelReq = {};      /* id -> Promise */
 const _modelErr = {};
 
@@ -7862,6 +7883,7 @@ function loadModel(id){
 function modelClone(id){
   const tpl = _modelTpl[id];
   if(!tpl) return null;
+  _modelUse[id] = (_modelUse[id]||0) + 1;
   const g = tpl.clone(true);
   g.position.set(0,0,0);
   g.rotation.set(0,0,0);
@@ -7905,8 +7927,26 @@ function carObject(st){
   return rig;
 }
 
-/* сброс кэша ригов (не обязателен, но помогает при отладке) */
-function _clearRigs(){ _carRigs.length = 0; }
+/* ---------- память: держим в памяти только модели «в работе» ---------- */
+function disposeModel(id){
+  const tpl = _modelTpl[id];
+  if(!tpl) return;
+  tpl.traverse(o=>{
+    if(o.isMesh && o.geometry) { try{ o.geometry.dispose(); }catch(e){} }
+  });
+  delete _modelTpl[id];
+  delete _modelReq[id];
+}
+
+/* освобождаем всё, что больше не нужно (кроме keep) */
+function pruneModels(keep){
+  const keepSet = {};
+  (keep||[]).forEach(k=>{ if(k) keepSet[k] = 1; });
+  Object.keys(_modelTpl).forEach(id=>{ if(!keepSet[id]) disposeModel(id); });
+}
+
+/* сколько всего памяти под модели (грубо) — для отладки */
+function modelsInfo(){ return { loaded:Object.keys(_modelTpl), use:_modelUse }; }
 
 
 /* соперник не должен ехать на такой же машине, как у игрока */
@@ -8056,6 +8096,7 @@ function startRace(ev){
   trackGroup.visible = true; showroom.visible = false; startTree.visible = true; applyTheme(curEvent.id); renderer.toneMappingExposure = 1.24;
   showL1.intensity = 0; showL2.intensity = 0; showL3.intensity = 0;
 
+  if(typeof pruneModels === 'function') pruneModels([ps.model, rm]);
   Snd.init();
   showScreen(null);
   $('#hud').classList.add('on');
@@ -9040,6 +9081,14 @@ bindTap('#careerBack',    ()=>goMenu());
 bindTap('#dealerBack',    ()=>goMenu());
 bindTap('#garageBack',    ()=>goMenu());
 bindTap('#btnBuy',        ()=>buySelected());
+(function(){
+  const rg = $('#rotGo');
+  if(rg) rg.addEventListener('pointerdown', (e)=>{
+    e.preventDefault();
+    document.documentElement.classList.add('portrait-ok');
+    fitViewport();
+  }, {passive:false});
+})();
 bindTap('#dlgNext',       ()=>dlgNext());
 bindTap('#btnGo',         ()=>goCareer(false));
 bindTap('#btnRace',       ()=>{
@@ -9266,6 +9315,27 @@ function render3D(dt){
   if(R.shake < 0.15) R.shake = 0;
 }
 
+
+/* ---------- адаптивное качество: если телефон не тянет — снижаем разрешение ---------- */
+let _qFrames = 0, _qTime = 0, _qLevel = 0;
+function adaptQuality(dt){
+  _qFrames++; _qTime += dt;
+  if(_qTime < 2) return;
+  const fps = _qFrames / _qTime;
+  _qFrames = 0; _qTime = 0;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if(fps < 34 && _qLevel < 2){
+    _qLevel++;
+    renderer.setPixelRatio(_qLevel === 1 ? Math.min(1.25, dpr) : 1);
+    if(_qLevel === 2) smokeMat.opacity = 0.12;
+    try{ resize(); }catch(e){}
+  } else if(fps > 57 && _qLevel > 0){
+    _qLevel--;
+    renderer.setPixelRatio(_qLevel === 0 ? Math.min(1.75, dpr) : Math.min(1.25, dpr));
+    try{ resize(); }catch(e){}
+  }
+}
+
 /* ================= цикл ================= */
 let last = performance.now();
 function loop(now){
@@ -9274,6 +9344,7 @@ function loop(now){
 
   updateRace(dt);
   render3D(dt);
+  if(typeof adaptQuality === 'function') adaptQuality(dt);
   renderer.render(scene, camera);
   if(R.phase!=='idle' && R.phase!=='done') updateHUD();
 
@@ -9300,14 +9371,19 @@ window.__store = store;
 window.__api = { makeCar, stats, CARS, EVENTS, BRANDS, enterShowroom, startRace };
 window.__dbg = { scene, camera, renderer, showroom, trackGroup, get playerCar(){return playerCar;}, get shopCarRef(){return shopCarRef;}, get flames(){return [flameA,flameB];} };
 function prefetchModels(){
-  const ids = modelsInUse().filter(id=>!modelLoaded(id));
-  let k = 0;
-  const tick = ()=>{
-    if(k >= ids.length) return;
-    const id = ids[k++];
-    loadModel(id).catch(()=>{}).then(()=>setTimeout(tick, 900));
-  };
-  setTimeout(tick, 1400);
+  /* на телефоне не тянем всё сразу: максимум одна следующая модель и только на хорошей сети */
+  try{
+    const c = navigator.connection || {};
+    if(c.saveData) return;
+    if(c.effectiveType && /2g|3g/.test(c.effectiveType)) return;
+  }catch(e){}
+  const loaded = modelsInUse().filter(id=>modelLoaded(id));
+  if(loaded.length > 2) return;                 /* больше двух моделей в памяти не держим */
+  const next = modelsInUse().find(id=>!modelLoaded(id) && id !== stats(store.d.sel).model);
+  if(!next) return;
+  loadModel(next).catch(()=>{}).then(()=>{
+    /* предзагрузили одну — остальные подтянутся по требованию */
+  });
 }
 
 requestAnimationFrame(loop);
