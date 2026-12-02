@@ -398,7 +398,7 @@
 <div id="game">
   <canvas id="cv"></canvas>
 
-                                                                    <div id="hud">
+                                                                      <div id="hud">
     <div class="topbar">
       <div>
         <div id="track"><div id="trackFill"></div><div id="trackRival"></div></div>
@@ -9132,16 +9132,35 @@ if(fsBtn) fsBtn.addEventListener('pointerdown', e=>{
 });
 
 /* ================= рендер 3D ================= */
+/* ---------- вьюпорт: подстраиваемся под ВИДИМУЮ область (iOS Safari, чёлка, домашняя полоска) ---------- */
+let appW = 0, appH = 0;
 function resize(){
-  const w = cv.clientWidth || window.innerWidth;
-  const h = cv.clientHeight || window.innerHeight;
+  const w = appW || cv.clientWidth || window.innerWidth;
+  const h = appH || cv.clientHeight || window.innerHeight;
   renderer.setSize(w, h, false);
   camera.aspect = w/h;
   camera.updateProjectionMatrix();
 }
-window.addEventListener('resize', resize);
-window.addEventListener('orientationchange', ()=>setTimeout(resize,120));
-resize();
+function fitViewport(){
+  const vv = window.visualViewport;
+  const w = Math.round((vv && vv.width) || window.innerWidth || 390);
+  const h = Math.round((vv && vv.height) || window.innerHeight || 844);
+  appW = w; appH = h;
+  const root = document.documentElement.style;
+  root.setProperty('--appW', w + 'px');
+  root.setProperty('--appH', h + 'px');
+  root.setProperty('--appL', Math.round((vv && vv.offsetLeft) || 0) + 'px');
+  root.setProperty('--appT', Math.round((vv && vv.offsetTop) || 0) + 'px');
+  try{ resize(); }catch(e){}
+}
+fitViewport();
+window.addEventListener('resize', fitViewport, {passive:true});
+window.addEventListener('orientationchange', ()=>setTimeout(fitViewport, 120));
+window.addEventListener('pageshow', ()=>setTimeout(fitViewport, 60));
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize', fitViewport, {passive:true});
+  window.visualViewport.addEventListener('scroll', fitViewport, {passive:true});
+}
 
 /* ---- следы шин ---- */
 const SKID_MAX = 80;
