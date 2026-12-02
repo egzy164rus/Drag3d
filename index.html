@@ -5,15 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#05070d">
-<title>DRAG 3D — 1/4 мили</title>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DRAG 3D">
 <meta name="description" content="Драг-рейсинг 1/4 мили в браузере: ёлка, переключения по тахометру, гараж и тюнинг. WebGL.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>DRAG 3D — 1/4 мили</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;}
   html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#04060b;
@@ -292,9 +291,9 @@
       <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
         <span class="tag">WEBGL 3D</span><span class="tag">3 МАШИНЫ</span><span class="tag">4 СОБЫТИЯ</span><span class="tag">ТЮНИНГ</span>
       </div>
-      <div id="installHint" style="display:none;margin-top:8px;font-size:9px;line-height:1.6;color:#8ea3c2;
-        background:rgba(43,209,255,.08);border:1px solid rgba(43,209,255,.25);border-radius:10px;padding:7px 9px">
-        Чтобы играть как приложение: «Поделиться» → «На экран Домой», затем открыть с иконки.
+      <div id="installHint" style="display:none;margin-top:8px;max-width:300px;font-size:9px;line-height:1.6;color:#a8bcd8;
+        background:#0c1421;border:1px solid rgba(43,209,255,.3);border-radius:10px;padding:7px 9px">
+        Как приложение: «Поделиться» → «На экран Домой», потом открыть с иконки.
       </div>
       <div style="flex:1"></div>
       <div class="cta" id="btnStart">В ГАРАЖ</div>
@@ -2144,8 +2143,7 @@ if('serviceWorker' in navigator && location.protocol.indexOf('http') === 0){
     e.preventDefault(); deferred = e;
     if(btn) btn.style.display = 'flex';
   });
-  /* iOS: события не будет — показываем кнопку с подсказкой */
-  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
   if(isIOS && btn) btn.style.display = 'flex';
   if(btn) btn.addEventListener('pointerdown', function(e){
     e.preventDefault();

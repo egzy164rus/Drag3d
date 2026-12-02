@@ -32,7 +32,7 @@
 index.html              игра целиком (Three.js внутри)
 manifest.webmanifest    манифест PWA
 sw.js                   service worker (офлайн)
-icons/                  иконки 180/192/512 + maskable
+icon-*.png              иконки 180/192/512 + maskable (в корне — чтобы заливать в один клик)
 push.sh                 публикация на GitHub Pages одним запуском
 ```
 
