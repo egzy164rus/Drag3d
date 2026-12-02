@@ -3,7 +3,7 @@
 #   GH_USER=<логин> GH_REPO=drag3d ./push-ssh.sh
 set -euo pipefail
 : "${GH_USER:?нужен GH_USER}"
-GH_REPO="${GH_REPO:-drag3d}"
+GH_REPO="${GH_REPO:-Drag3d}"
 export GIT_SSH_COMMAND="ssh -i /home/user/.ssh/drag3d_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
 echo "→ проверка ключа"
 ssh -i /home/user/.ssh/drag3d_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -T git@github.com || true
