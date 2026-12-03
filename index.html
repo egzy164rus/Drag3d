@@ -485,7 +485,7 @@
 <div id="game">
   <canvas id="cv"></canvas>
 
-                                                                                        <div id="hud">
+                                                                                                  <div id="hud">
     <div class="topbar">
       <div>
         <div id="track"><div id="trackFill"></div><div id="trackRival"></div></div>
@@ -704,7 +704,7 @@
     <div class="menuTop">
       <div>
         <div class="brandLine"><b>DRAG</b><i>3D</i></div>
-        <div class="brandSub">1/4 МИЛИ · 10 МАШИН · v4</div>
+        <div class="brandSub">1/4 МИЛИ · 10 МАШИН · v5</div>
       </div>
       <div class="topIcons"><div class="iconbtn" id="btnInstall" style="display:none"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg></div>
       <div class="iconbtn" id="muteBtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg></div>
@@ -7124,7 +7124,13 @@ function stats(id){
 /* ================= WebGL / Three.js ================= */
 const cv = $('#cv');
 const renderer = new THREE.WebGLRenderer({ canvas:cv, antialias:true, powerPreference:'high-performance' });
-renderer.setPixelRatio(Math.min(2.25, window.devicePixelRatio||1));
+/* бюджет пикселей: не больше ~3.4 млн точек на кадр (телефон — нативно, планшет — с запасом) */
+const PX_BUDGET = 3.4e6;
+function renderPixelCap(){
+  const w = window.innerWidth || 844, h = window.innerHeight || 390;
+  return Math.max(1, Math.min(3, Math.sqrt(PX_BUDGET / Math.max(1, w*h))));
+}
+renderer.setPixelRatio(Math.min(renderPixelCap(), window.devicePixelRatio||1));
 window.__renderer = renderer;
 if('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -7144,6 +7150,11 @@ const amb  = new THREE.AmbientLight(0x1b2740, 0.55); scene.add(amb);
 const showL1 = new THREE.PointLight(0xbcd6ff, 0, 26); showL1.position.set(5.5, 5.5, 4.5); scene.add(showL1);
 const showL2 = new THREE.PointLight(0xffb27a, 0, 26); showL2.position.set(-6, 4.2, -4); scene.add(showL2);
 const showL3 = new THREE.PointLight(0xdfe9ff, 0, 30); showL3.position.set(0, 3.2, 10); scene.add(showL3);
+/* «прожектор» трассы: нейтральный тёплый ключевой свет — машины читаются цветом, а не синевой ночи */
+const raceKey = new THREE.DirectionalLight(0xfff0d8, 0);
+raceKey.position.set(-16, 26, 30); scene.add(raceKey);
+const raceFill = new THREE.DirectionalLight(0xbfd8ff, 0);
+raceFill.position.set(18, 10, -22); scene.add(raceFill);
 
 /* ---- процедурные текстуры ---- */
 function cvs(w,h){ const c=document.createElement('canvas'); c.width=w; c.height=h; return c; }
@@ -7250,13 +7261,14 @@ moonCore.position.set(-60, 86, 239); moonCore.scale.set(8,8,1); scene.add(moonCo
 
 /* ---- «студийное» окружение: даёт блики на кузове как в автожурнале ---- */
 (function(){
-  const W = 1024, H = 512;
+  const W = 2048, H = 1024, S = 2;   /* 2048×1024: блики на кузове заметно чище */
   const c = cvs(W,H), x = c.getContext('2d');
-  const g = x.createLinearGradient(0,0,0,H);
+  x.setTransform(S,0,0,S,0,0);
+  const g = x.createLinearGradient(0,0,0,H/S);
   g.addColorStop(0,'#0a1226'); g.addColorStop(0.36,'#16233c');
   g.addColorStop(0.52,'#2b3a54'); g.addColorStop(0.62,'#0d1420');
   g.addColorStop(1,'#05070b');
-  x.fillStyle = g; x.fillRect(0,0,W,H);
+  x.fillStyle = g; x.fillRect(0,0,W/S,H/S);
   // софтбоксы
   function strip(cx, cy, w, h, alpha, col){
     const gr = x.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w,h));
@@ -7266,22 +7278,24 @@ moonCore.position.set(-60, 86, 239); moonCore.scale.set(8,8,1); scene.add(moonCo
     x.save(); x.translate(cx,cy); x.scale(w/Math.max(w,h), h/Math.max(w,h));
     x.beginPath(); x.arc(0,0,Math.max(w,h),0,7); x.fill(); x.restore();
   }
-  strip(180, 120, 260, 46, 0.95, '255,255,255');
-  strip(640, 150, 200, 34, 0.85, '220,236,255');
-  strip(900, 200, 120, 26, 0.6, '200,220,255');
-  strip(420, 60, 340, 30, 0.45, '180,205,255');
+  strip(180, 116, 300, 40, 1.0, '255,255,255');     /* ключевой софтбокс */
+  strip(640, 146, 220, 30, 0.9, '226,240,255');
+  strip(900, 196, 130, 22, 0.65, '205,224,255');
+  strip(420, 58, 380, 26, 0.5, '186,210,255');      /* верхняя длинная полоса */
+  strip(760, 300, 300, 90, 0.22, '140,180,240');    /* мягкая подсветка сбоку */
   // горизонт — даёт характерную «линию» отражения на кузове
   (function(){
-    const gh = x.createLinearGradient(0, H*0.40, 0, H*0.62);
+    const hh = H/S;
+    const gh = x.createLinearGradient(0, hh*0.36, 0, hh*0.66);
     gh.addColorStop(0,   'rgba(150,180,225,0)');
-    gh.addColorStop(0.42,'rgba(190,214,245,.55)');
-    gh.addColorStop(0.5, 'rgba(235,245,255,.95)');
-    gh.addColorStop(0.58,'rgba(180,200,230,.42)');
+    gh.addColorStop(0.38,'rgba(178,204,240,.34)');
+    gh.addColorStop(0.5, 'rgba(214,230,250,.62)');
+    gh.addColorStop(0.62,'rgba(168,192,226,.28)');
     gh.addColorStop(1,   'rgba(120,150,200,0)');
-    x.fillStyle = gh; x.fillRect(0, H*0.40, W, H*0.22);
+    x.fillStyle = gh; x.fillRect(0, hh*0.36, W/S, hh*0.30);
   })();
-  strip(300, 430, 420, 60, 0.35, '255,186,120');
-  strip(820, 450, 300, 46, 0.28, '255,150,90');
+  strip(300, 430, 420, 60, 0.30, '255,186,120');   /* тёплый отблеск снизу */
+  strip(820, 450, 300, 46, 0.24, '255,150,90');
   const t = new THREE.CanvasTexture(c);
   t.mapping = THREE.EquirectangularReflectionMapping;
   if('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace;
@@ -8036,6 +8050,21 @@ function _prepModel(scene, def){
   rot.position.y -= box.min.y;
   wrap.updateMatrixWorld(true);
 
+  /* контактная тень под машиной — «ставит» её на пол */
+  try{
+    const bb = new THREE.Box3().setFromObject(wrap);
+    const sx = Math.max(bb.max.x - bb.min.x, 0.8);
+    const sz = Math.max(bb.max.z - bb.min.z, 0.8);
+    const sh = new THREE.Mesh(
+      new THREE.PlaneGeometry(sx*1.55, sz*1.04),
+      new THREE.MeshBasicMaterial({ map:shadowTex, transparent:true, depthWrite:false, opacity:0.82 })
+    );
+    sh.rotation.x = -Math.PI/2;
+    sh.position.set(0, 0.008, 0);
+    sh.renderOrder = 2;
+    wrap.add(sh);
+  }catch(e){}
+
   /* материалы: чуть плотнее отражения, аккуратнее «пластик» */
   const maxAniso = (typeof renderer !== 'undefined' && renderer && renderer.capabilities)
     ? Math.min(8, renderer.capabilities.getMaxAnisotropy() || 1) : 4;
@@ -8056,12 +8085,17 @@ function _prepModel(scene, def){
     mats.forEach(m=>{
       if(!m) return;
       sharpen(m);
-      m.envMapIntensity = 1.35;
+      m.envMapIntensity = 1.15;
       const n = (m.name || '').toLowerCase();
-      if(/paint|body|carpaint|bodywork/.test(n) && m.color){
-        m.metalness = Math.min(0.75, (m.metalness === undefined ? 0.4 : m.metalness) + 0.15);
-        m.roughness = Math.max(0.12, (m.roughness === undefined ? 0.3 : m.roughness) - 0.08);
-        if('clearcoat' in m){ m.clearcoat = Math.max(m.clearcoat || 0, 0.9); m.clearcoatRoughness = 0.08; }
+      /* автолак: диэлектрик с прозрачным лаком (а не «хром»), иначе кузов темнеет и теряет цвет */
+      const isPaint = /(^|[^a-z])(paint|body|carpaint|bodywork|porsche911)([^a-z]|$)/.test(n)
+                      && !/rim|tire|tyre|glass|window|light|lamp|lens|chrome|plastic|plate|grille|interior|seat|carbon|brake|caliper|disc|mirror|trim|badge|logo|symbol|gauge|sticker|wunderbaum/.test(n);
+      if(isPaint && m.color){
+        m.metalness = 0.18;
+        m.roughness = 0.30;
+        if('clearcoat' in m){ m.clearcoat = 1.0; m.clearcoatRoughness = 0.05; }
+        m.envMapIntensity = 1.0;
+        m.needsUpdate = true;
       }
       if(/light|tail|lamp|lens/.test(n) && m.emissive){
         m.emissiveIntensity = Math.max(0.35, m.emissiveIntensity || 0);
@@ -9418,6 +9452,8 @@ function render3D(dt){
 
   /* ---------- шоурум ---------- */
   if(showroom.visible){
+    if(raceKey) raceKey.intensity = 0;
+    if(raceFill) raceFill.intensity = 0;
     /* кадр сдвигаем так, чтобы машина стояла справа от панели интерфейса */
     const w = cv.clientWidth || window.innerWidth;
     const h = cv.clientHeight || window.innerHeight;
@@ -9443,6 +9479,8 @@ function render3D(dt){
     return;
   }
   camera.clearViewOffset();
+  if(raceKey) raceKey.intensity = 1.45;
+  if(raceFill) raceFill.intensity = 0.55;
 
   const p = R.p;
   if(!p) return;
@@ -9565,15 +9603,15 @@ function adaptQuality(dt){
   const fps = _qFrames / _qTime;
   _qFrames = 0; _qTime = 0;
   const dpr = Math.min(window.devicePixelRatio || 1, 3);
-  const DPR_STEPS = [2.25, 1.6, 1.25];   /* ниже 1.25 не опускаемся — машины начинают «мылиться» */
-  if(fps < 30 && _qLevel < 2){
+  const DPR_STEPS = [3, 2.1, 1.5];   /* старт в нативном Retina, откат только при реальных просадках */
+  if(fps < 31 && _qLevel < 2){
     _qLevel++;
-    renderer.setPixelRatio(Math.min(DPR_STEPS[_qLevel], dpr));
+    renderer.setPixelRatio(Math.min(DPR_STEPS[_qLevel], dpr, renderPixelCap()));
     if(_qLevel === 2) smokeMat.opacity = 0.14;
     try{ resize(); }catch(e){}
   } else if(fps > 55 && _qLevel > 0){
     _qLevel--;
-    renderer.setPixelRatio(Math.min(DPR_STEPS[_qLevel], dpr));
+    renderer.setPixelRatio(Math.min(DPR_STEPS[_qLevel], dpr, renderPixelCap()));
     try{ resize(); }catch(e){}
   }
 }
