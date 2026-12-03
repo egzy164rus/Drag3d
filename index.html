@@ -485,7 +485,7 @@
 <div id="game">
   <canvas id="cv"></canvas>
 
-                                                                                                  <div id="hud">
+                                                                                                                <div id="hud">
     <div class="topbar">
       <div>
         <div id="track"><div id="trackFill"></div><div id="trackRival"></div></div>
@@ -7135,6 +7135,8 @@ window.__renderer = renderer;
 if('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.12;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x04060b);
@@ -7155,6 +7157,21 @@ const raceKey = new THREE.DirectionalLight(0xfff0d8, 0);
 raceKey.position.set(-16, 26, 30); scene.add(raceKey);
 const raceFill = new THREE.DirectionalLight(0xbfd8ff, 0);
 raceFill.position.set(18, 10, -22); scene.add(raceFill);
+
+/* мягкий ключевой свет шоурума с настоящей тенью на подиуме */
+const showKey = new THREE.DirectionalLight(0xf2f7ff, 0);
+showKey.position.set(6.5, 10.5, 8.5);
+showKey.castShadow = true;
+showKey.shadow.mapSize.set(1024, 1024);
+Object.assign(showKey.shadow.camera, { left:-7, right:7, top:7, bottom:-7, near:1, far:40 });
+showKey.shadow.bias = -0.0012; showKey.shadow.normalBias = 0.035;
+scene.add(showKey); scene.add(showKey.target);
+
+raceKey.castShadow = true;
+raceKey.shadow.mapSize.set(1024, 1024);
+Object.assign(raceKey.shadow.camera, { left:-16, right:16, top:16, bottom:-16, near:1, far:90 });
+raceKey.shadow.bias = -0.0016; raceKey.shadow.normalBias = 0.05;
+scene.add(raceKey.target);
 
 /* ---- процедурные текстуры ---- */
 function cvs(w,h){ const c=document.createElement('canvas'); c.width=w; c.height=h; return c; }
@@ -7322,6 +7339,7 @@ function buildTrack(){
     new THREE.MeshStandardMaterial({ color:0x070a11, roughness:1, metalness:0 })
   );
   ground.rotation.x = -Math.PI/2; ground.position.set(0, -0.05, 300);
+  ground.receiveShadow = true;
   trackGroup.add(ground);
 
   /* асфальт */
@@ -7332,6 +7350,7 @@ function buildTrack(){
   roadMats.push(roadMat);
   const road = new THREE.Mesh(new THREE.PlaneGeometry(ROAD_HALF*2, 760), roadMat);
   road.rotation.x = -Math.PI/2; road.position.set(0, 0, 320);
+  road.receiveShadow = true;
   trackGroup.add(road);
 
   /* следы резины в полосах */
@@ -8057,7 +8076,7 @@ function _prepModel(scene, def){
     const sz = Math.max(bb.max.z - bb.min.z, 0.8);
     const sh = new THREE.Mesh(
       new THREE.PlaneGeometry(sx*1.55, sz*1.04),
-      new THREE.MeshBasicMaterial({ map:shadowTex, transparent:true, depthWrite:false, opacity:0.82 })
+      new THREE.MeshBasicMaterial({ map:shadowTex, transparent:true, depthWrite:false, opacity:0.55 })
     );
     sh.rotation.x = -Math.PI/2;
     sh.position.set(0, 0.008, 0);
@@ -8081,6 +8100,7 @@ function _prepModel(scene, def){
   wrap.traverse(o=>{
     if(!o.isMesh) return;
     o.frustumCulled = true;
+    o.castShadow = true;
     const mats = Array.isArray(o.material) ? o.material : [o.material];
     mats.forEach(m=>{
       if(!m) return;
@@ -8096,6 +8116,7 @@ function _prepModel(scene, def){
         if('clearcoat' in m){ m.clearcoat = 1.0; m.clearcoatRoughness = 0.05; }
         m.envMapIntensity = 1.0;
         m.needsUpdate = true;
+        m.userData = m.userData || {};
       }
       if(/light|tail|lamp|lens/.test(n) && m.emissive){
         m.emissiveIntensity = Math.max(0.35, m.emissiveIntensity || 0);
@@ -8108,6 +8129,7 @@ function _prepModel(scene, def){
   wrap.userData.tailMat = tail;
   return wrap;
 }
+
 
 function loadModel(id){
   if(_modelTpl[id]) return Promise.resolve(_modelTpl[id]);
@@ -8293,6 +8315,7 @@ const showroom = new THREE.Group(); scene.add(showroom);
     new THREE.MeshStandardMaterial({ color:0x080d15, roughness:0.10, metalness:0.98, envMapIntensity:1.9 })
   );
   disc.position.y = -0.13;
+  disc.receiveShadow = true;
   showroom.add(disc);
   const ring = new THREE.Mesh(
     new THREE.TorusGeometry(6.05, 0.035, 8, 120),
@@ -8300,6 +8323,15 @@ const showroom = new THREE.Group(); scene.add(showroom);
   );
   ring.rotation.x = Math.PI/2; ring.position.y = 0.02;
   showroom.add(ring);
+  /* ловец тени: показывает настоящую тень машины на подиуме */
+  const catcher = new THREE.Mesh(
+    new THREE.PlaneGeometry(15, 15),
+    new THREE.ShadowMaterial({ color:0x000000, opacity:0.55, transparent:true, depthWrite:false })
+  );
+  catcher.rotation.x = -Math.PI/2; catcher.position.y = 0.005;
+  catcher.receiveShadow = true;
+  showroom.add(catcher);
+
   const halo = new THREE.Sprite(new THREE.SpriteMaterial({
     map:glowTex, color:0x2bd1ff, transparent:true, depthWrite:false,
     blending:THREE.AdditiveBlending, opacity:0.22
@@ -9434,7 +9466,7 @@ let skidIdx = 0, skidT = 0;
 
 /* ---- пресеты камеры: 0 — сбоку, 1 — низкий профиль ---- */
 const CAM_PRESETS = [
-  { side:7.4, back:3.9, h:3.05, lx:2.2, ly:0.32, lz:5.4, fov:33 },
+  { side:7.2, back:3.75, h:3.02, lx:2.2, ly:0.32, lz:5.4, fov:32.5 },
   { side:7.6, back:1.2, h:1.28, lx:5.0, ly:0.66, lz:4.4, fov:33 }
 ];
 R.camPreset = 0;
@@ -9454,6 +9486,8 @@ function render3D(dt){
   if(showroom.visible){
     if(raceKey) raceKey.intensity = 0;
     if(raceFill) raceFill.intensity = 0;
+    if(showKey){ showKey.intensity = 1.05; showKey.castShadow = true; }
+    if(raceKey) raceKey.castShadow = false;
     /* кадр сдвигаем так, чтобы машина стояла справа от панели интерфейса */
     const w = cv.clientWidth || window.innerWidth;
     const h = cv.clientHeight || window.innerHeight;
@@ -9479,7 +9513,16 @@ function render3D(dt){
     return;
   }
   camera.clearViewOffset();
-  if(raceKey) raceKey.intensity = 1.45;
+  if(showKey){ showKey.intensity = 0; showKey.castShadow = false; }
+  if(raceKey){
+    raceKey.intensity = 1.45; raceKey.castShadow = true;
+    const pc = (typeof playerCar !== 'undefined' && playerCar) ? playerCar.position : null;
+    if(pc){
+      raceKey.position.set(pc.x - 14, 24, pc.z + 26);
+      raceKey.target.position.set(pc.x, 0, pc.z);
+      raceKey.target.updateMatrixWorld();
+    }
+  }
   if(raceFill) raceFill.intensity = 0.55;
 
   const p = R.p;

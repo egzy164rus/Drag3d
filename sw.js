@@ -1,5 +1,5 @@
 /* DRAG 3D — service worker: офлайн-кэш оболочки приложения */
-const CACHE = 'drag3d-v9';
+const CACHE = 'drag3d-v10';
 const ASSETS = [
   './',
   './index.html',
